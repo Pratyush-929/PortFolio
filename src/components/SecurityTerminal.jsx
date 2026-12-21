@@ -1,12 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import confetti from 'canvas-confetti';
 import { Terminal, Send, Cpu } from 'lucide-react';
 import { evaluateTerminalCommand } from '../data/portfolioData';
 
 export default function SecurityTerminal() {
   const [input, setInput] = useState('');
   const [history, setHistory] = useState([
-    { type: 'sys', text: 'SEC-SHELL v4.2 — Type "help" for commands or "ctf" for challenge' }
+    { type: 'sys', text: 'PROFILE-CLI — Type "help" to inspect profile, skills, projects, education, or certificates' }
   ]);
   const [loading, setLoading] = useState(false);
   const terminalBodyRef = useRef(null);
@@ -33,6 +32,10 @@ export default function SecurityTerminal() {
       return;
     }
 
+    if (cmd.toLowerCase() === 'resume') {
+      window.location.hash = '#resume';
+    }
+
     setHistory(prev => [...prev, { type: 'cmd', text: cmd }]);
     setInput('');
     setLoading(true);
@@ -47,23 +50,16 @@ export default function SecurityTerminal() {
       const json = await res.json();
       if (json.output) {
         setHistory(prev => [...prev, { type: 'res', text: json.output }]);
-        if (json.output.includes('CONGRATULATIONS! FLAG VERIFIED!')) {
-          confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-        }
       }
     } catch {
-      // Local client-side evaluation for GitHub Pages
       const output = evaluateTerminalCommand(cmd);
       setHistory(prev => [...prev, { type: 'res', text: output }]);
-      if (output.includes('CONGRATULATIONS! FLAG VERIFIED!')) {
-        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-      }
     } finally {
       setLoading(false);
     }
   };
 
-  const quickCmds = ['help', 'nmap me', 'sysinfo', 'cve', 'ctf', 'resume', 'clear'];
+  const quickCmds = ['help', 'whoami', 'skills', 'projects', 'education', 'certs', 'contact', 'resume', 'clear'];
 
   return (
     <section id="terminal" className="section">
@@ -73,11 +69,11 @@ export default function SecurityTerminal() {
         <div className="section-header">
           <div className="section-tag">
             <Terminal size={16} />
-            <span>Interactive Security Sandbox &amp; CTF Simulator</span>
+            <span>Interactive Profile Shell</span>
           </div>
-          <h2 className="section-title">Security CLI Terminal</h2>
+          <h2 className="section-title">CLI Profile Explorer</h2>
           <p className="section-subtitle">
-            Execute simulated commands, run port scans, inspect kernel policies, or solve the mini CTF challenge!
+            Query my summary, technical skills, projects, education, and certificates from the terminal.
           </p>
         </div>
 
@@ -121,17 +117,17 @@ export default function SecurityTerminal() {
             </div>
             <div className="font-mono" style={{ fontSize: '0.72rem', color: '#8b949e', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <Cpu size={13} style={{ color: '#10b981' }} />
-              sec-guest@pratyush-sandbox:~ (zsh)
+              guest@pratyush-portfolio:~ (zsh)
             </div>
           </div>
 
           {/* Console Output */}
-          <div ref={terminalBodyRef} className="terminal-body" style={{ minHeight: '300px', maxHeight: '440px', overflowY: 'auto' }}>
+          <div ref={terminalBodyRef} className="terminal-body" style={{ minHeight: '280px', maxHeight: '420px', overflowY: 'auto' }}>
             {history.map((item, idx) => (
               <div key={idx} style={{ marginBottom: '0.35rem' }}>
                 {item.type === 'cmd' && (
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', fontWeight: 700 }}>
-                    <span style={{ color: '#10b981', flexShrink: 0 }}>sec-guest@sandbox:~$</span>
+                    <span style={{ color: '#10b981', flexShrink: 0 }}>guest@portfolio:~$</span>
                     <span style={{ color: '#c9d1d9' }}>{item.text}</span>
                   </div>
                 )}
@@ -147,14 +143,11 @@ export default function SecurityTerminal() {
                 {item.type === 'sys' && (
                   <div style={{ color: '#10b981' }}>{item.text}</div>
                 )}
-                {item.type === 'err' && (
-                  <div style={{ color: '#f87171' }}>{item.text}</div>
-                )}
               </div>
             ))}
             {loading && (
               <div style={{ color: '#f59e0b', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
-                [Executing remote payload...]
+                [Running command...]
               </div>
             )}
           </div>
@@ -171,7 +164,7 @@ export default function SecurityTerminal() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Type command (e.g. 'help', 'nmap me', 'ctf')..."
+              placeholder="Type command (e.g. 'help', 'skills', 'projects', 'certs')..."
               style={{
                 flex: 1, background: 'transparent', border: 'none', outline: 'none',
                 color: '#c9d1d9', fontFamily: 'var(--font-mono)', fontSize: '0.8rem',

@@ -37,7 +37,7 @@ export default function Navbar({ onOpenAdmin }) {
             </div>
             <div className="brand-status">
               <span className="pulse-dot" />
-              <span>ETHICAL HACKER</span>
+              <span>SOC / BLUE TEAM</span>
             </div>
           </div>
         </a>

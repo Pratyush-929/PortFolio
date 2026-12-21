@@ -1,7 +1,7 @@
 import React from 'react';
-import { Shield, Cpu } from 'lucide-react';
-import { InstagramIcon, FacebookIcon, TikTokIcon, LinkedInIcon, GitHubIcon } from './SocialIcons';
-import { Flame, Box } from 'lucide-react';
+import { Shield, Cpu, Mail } from 'lucide-react';
+import { LinkedInIcon, GitHubIcon } from './SocialIcons';
+import { profileInfo } from '../data/portfolioData';
 
 export default function Footer({ onOpenAdmin }) {
   return (
@@ -18,18 +18,18 @@ export default function Footer({ onOpenAdmin }) {
             </div>
             <div>
               <div className="footer-brand-name">
-                Pratyush <span style={{ color: 'var(--accent-emerald)' }}>//</span> Cybersecurity
+                {profileInfo.name} <span style={{ color: 'var(--accent-emerald)' }}>//</span> Cybersecurity
               </div>
               <div className="footer-tagline">
-                Kathmandu, Nepal · Softwarica College of IT &amp; E-Commerce
+                {profileInfo.location} · Softwarica College of IT and E-commerce
               </div>
               <div className="footer-tagline" style={{ marginTop: '0.2rem' }}>
-                BSc (Hons) Ethical Hacking &amp; Cyber Security
+                BSc (Hons) Ethical Hacking and Cybersecurity (2024–2027)
               </div>
             </div>
           </div>
 
-          {/* Social links */}
+          {/* Social links (from CVs) */}
           <div>
             <div style={{
               fontFamily: 'var(--font-mono)',
@@ -40,43 +40,22 @@ export default function Footer({ onOpenAdmin }) {
               marginBottom: '0.6rem',
               fontWeight: 700
             }}>
-              Connect
+              Links
             </div>
             <div className="footer-social">
-              <a href="https://www.linkedin.com/in/pratyush-sharma-01673a326/"
-                target="_blank" rel="noopener noreferrer"
-                className="social-btn linkedin" title="LinkedIn">
-                <LinkedInIcon size={15} />
-              </a>
-              <a href="https://github.com/Pratyush-929"
+              <a href={profileInfo.githubUrl}
                 target="_blank" rel="noopener noreferrer"
                 className="social-btn github" title="GitHub">
                 <GitHubIcon size={15} />
               </a>
-              <a href="https://tryhackme.com/p/spratyush929"
+              <a href={profileInfo.linkedinUrl}
                 target="_blank" rel="noopener noreferrer"
-                className="social-btn tryhackme" title="TryHackMe">
-                <Flame size={15} />
+                className="social-btn linkedin" title="LinkedIn">
+                <LinkedInIcon size={15} />
               </a>
-              <a href="https://profile.hackthebox.com/profile/01a0e878-32cc-7209-87be-88948543ef18"
-                target="_blank" rel="noopener noreferrer"
-                className="social-btn hackthebox" title="HackTheBox">
-                <Box size={15} />
-              </a>
-              <a href="https://www.instagram.com/pratyush_929/"
-                target="_blank" rel="noopener noreferrer"
-                className="social-btn instagram" title="Instagram">
-                <InstagramIcon size={15} />
-              </a>
-              <a href="https://www.facebook.com/pratyush929"
-                target="_blank" rel="noopener noreferrer"
-                className="social-btn facebook" title="Facebook">
-                <FacebookIcon size={15} />
-              </a>
-              <a href="https://www.tiktok.com/@_pratyush929"
-                target="_blank" rel="noopener noreferrer"
-                className="social-btn tiktok" title="TikTok">
-                <TikTokIcon size={15} />
+              <a href={`mailto:${profileInfo.email}`}
+                className="social-btn" title="Email">
+                <Mail size={15} />
               </a>
             </div>
           </div>
@@ -85,12 +64,12 @@ export default function Footer({ onOpenAdmin }) {
         {/* Bottom row: copyright + admin */}
         <div className="footer-bottom">
           <div>
-            © {new Date().getFullYear()} Pratyush Sharma · All rights reserved
+            © {new Date().getFullYear()} {profileInfo.name} · All rights reserved
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <a href="mailto:pratyush929@gmail.com"
+            <a href={`mailto:${profileInfo.email}`}
               style={{ color: 'var(--accent-emerald)', fontWeight: 600 }}>
-              pratyush929@gmail.com
+              {profileInfo.email}
             </a>
             <button
               onClick={onOpenAdmin}

@@ -5,7 +5,6 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Education from './components/Education';
 import Skills from './components/Skills';
-import Advisories from './components/Advisories';
 import Projects from './components/Projects';
 import Certifications from './components/Certifications';
 import ResumeViewer from './components/ResumeViewer';
@@ -43,7 +42,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
-        
+
         {/* Navigation Bar */}
         <Navbar onOpenAdmin={() => setIsAdminOpen(true)} />
 
@@ -56,19 +55,16 @@ export default function App() {
         {/* Technical Skills */}
         <Skills />
 
-        {/* Open Source Projects */}
+        {/* Projects */}
         <Projects />
-
-        {/* CVE Vulnerability Advisories */}
-        <Advisories />
 
         {/* Certifications */}
         <Certifications />
 
-        {/* Official Interactive CV / Resume */}
+        {/* Dual Interactive CV / Resume */}
         <ResumeViewer />
 
-        {/* CTF Bash Terminal */}
+        {/* Interactive Profile Terminal */}
         <SecurityTerminal />
 
         {/* Contact Section */}

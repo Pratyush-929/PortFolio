@@ -15,10 +15,9 @@ router.get('/stats', (req, res) => {
         projects_count: projCount,
         certifications_count: certCount,
         messages_received: msgCount,
-        system_status: 'DEFENSIVE // MONITORING',
-        academic_year: '2nd Year (4th Semester)',
-        target_role: 'SOC Analyst / Defensive Security'
-      }
+        education_period: '2024–2027',
+        target_role: 'SOC / Blue Team Intern',
+      },
     });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
@@ -27,7 +26,11 @@ router.get('/stats', (req, res) => {
 
 router.get('/projects', (req, res) => {
   try {
-    const projects = db.prepare('SELECT * FROM projects ORDER BY featured DESC, id ASC').all();
+    const rows = db.prepare('SELECT * FROM projects ORDER BY featured DESC, id ASC').all();
+    const projects = rows.map((row) => ({
+      ...row,
+      highlights: row.highlights ? JSON.parse(row.highlights) : [],
+    }));
     res.json({ success: true, data: projects });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
@@ -49,123 +52,214 @@ router.get('/resume', (req, res) => {
     data: {
       profile: {
         name: 'Pratyush Sharma',
-        role: 'BSc (Hons) Cyber Security Student — Aspiring SOC Analyst / Defensive Security & Network Security',
-        academic_badge: '2nd Year 4TH SEMESTER | 6+ CERTIFICATIONS | 3 LANGUAGES | SOC CAREER TARGET',
-        career_objective: 'Seeking an entry-level SOC Analyst / SOC Intern position to acquire hands-on experience in threat detection, monitoring, and incident response in a live security operations center environment.',
-        summary: 'Second year student of Ethical Hacking and Cyber Security with interest in defensive security and network monitoring. Experience with core networking concepts, packet analysis and basic SIEM/log analysis via coursework and independent lab work.',
-        location: 'Kathmandu, Nepal',
-        phone: 'Request a Number',
-        email: 'pratyush929@gmail.com',
-        focus_split: {
-          defensive_network: '55%',
-          soc_monitoring: '30%',
-          other_domains: '15%'
-        },
-        languages: [
-          { name: 'Nepali', status: 'Native' },
-          { name: 'English', status: 'Fluent' },
-          { name: 'Hindi', status: 'Conversational' }
-        ],
-        socials: {
-          linkedin: 'https://www.linkedin.com/in/pratyush-sharma-01673a326/',
-          github: 'https://github.com/Pratyush-929',
-          medium: 'https://medium.com/@pratyush929',
-          tryhackme: 'https://tryhackme.com/p/spratyush929',
-          hackthebox: 'https://profile.hackthebox.com/profile/01a0e878-32cc-7209-87be-88948543ef18?utm_medium=copy_url',
-          instagram: 'https://www.instagram.com/pratyush_929/',
-          facebook: 'https://www.facebook.com/pratyush929',
-          tiktok: 'https://www.tiktok.com/@_pratyush929'
-        }
+        role: 'Cybersecurity Student | SOC / Blue Team Intern',
+        summary_soc:
+          'Cybersecurity and Ethical Hacking undergraduate with hands-on experience in Python programming, networking, and building an intrusion-detection prototype. Developed a distributed monitoring system with centralized security alerts, encrypted communication, alert history, and a source-IP blacklist workflow. Familiar with Linux, TCP/IP, Wireshark, Nmap, and vulnerability assessment. Seeking a SOC / Blue Team internship to build practical experience in security monitoring, threat detection, and incident investigation.',
+        summary_general:
+          'Cybersecurity and Ethical Hacking student with hands-on experience in Python programming, network reconnaissance, vulnerability assessment, and intrusion detection. Skilled in Linux, networking, and web development, with a strong interest in ethical hacking, threat analysis, and information security. Eager to apply technical skills and continuously develop practical cybersecurity expertise.',
+        location: 'Kalanki, Kathmandu',
+        email: 'spratyush929@gmail.com',
+        github: 'Pratyush-929',
+        github_url: 'https://github.com/Pratyush-929',
+        linkedin: 'linkedin/PratyushSharma',
+        linkedin_url: 'https://www.linkedin.com/in/pratyush-sharma-01673a326/',
+        footer_tag: 'Pratyush Sharma | SOC / Blue Team Internship',
       },
-      toolkit: [
-        'Wireshark',
-        'Cisco Packet Tracer · GNS3',
-        'VirtualBox / VMware',
-        'Security Onion (intro)',
-        'TryHackMe (Blue Team / SOC path)'
-      ],
-      key_modules: [
-        'Network Security',
-        'Fundamentals of Ethical Hacking',
-        'Digital Forensics',
-        'Cryptography',
-        'Web Application Security',
-        'System Administration'
-      ],
-      self_study_progress: [
-        { topic: 'Networking (TCP/IP, VLANs, Routing)', percent: 80 },
-        { topic: 'Firewalls & VPNs', percent: 75 },
-        { topic: 'Packet Analysis (Wireshark)', percent: 75 },
-        { topic: 'Windows & Linux Administration', percent: 60 },
-        { topic: 'SIEM / Log Analysis (introductory)', percent: 40 },
-        { topic: 'PowerShell / Bash Scripting (basic)', percent: 35 }
-      ],
+      skills: {
+        soc: [
+          {
+            label: 'Defensive Security',
+            items: [
+              'Intrusion-detection prototyping',
+              'Security alert monitoring',
+              'Network traffic analysis concepts',
+              'Vulnerability assessment',
+              'Threat analysis',
+            ],
+          },
+          {
+            label: 'Networking',
+            items: [
+              'TCP/IP',
+              'DNS',
+              'Client-server architecture',
+              'Network monitoring',
+              'Network reconnaissance',
+            ],
+          },
+          {
+            label: 'Tools & Systems',
+            items: ['Wireshark', 'Nmap', 'Burp Suite', 'Linux (Kali Linux)', 'Windows'],
+          },
+          {
+            label: 'Programming & Development',
+            items: [
+              'Python',
+              'C',
+              'JavaScript',
+              'Git',
+              'GitHub',
+              'Tkinter',
+              'React.js',
+              'Node.js',
+              'Express.js',
+              'MySQL',
+            ],
+          },
+        ],
+        general: [
+          {
+            label: 'Programming Languages',
+            items: ['Python', 'C', 'JavaScript'],
+          },
+          {
+            label: 'Cybersecurity',
+            items: [
+              'Network Reconnaissance',
+              'TCP Port Scanning',
+              'DNS Enumeration',
+              'Vulnerability Assessment',
+              'Intrusion Detection',
+            ],
+          },
+          {
+            label: 'Security Tools',
+            items: ['Wireshark', 'Burp Suite', 'Nmap'],
+          },
+          {
+            label: 'Operating Systems',
+            items: ['Linux (Kali Linux)', 'Windows'],
+          },
+          {
+            label: 'Networking',
+            items: [
+              'TCP/IP Networking',
+              'DNS',
+              'Client-Server Architecture',
+              'Network Monitoring',
+            ],
+          },
+          {
+            label: 'Web Development',
+            items: [
+              'Git',
+              'GitHub',
+              'Tkinter',
+              'React.js',
+              'Node.js',
+              'Express.js',
+              'MySQL',
+              'Python',
+            ],
+          },
+        ],
+      },
       education: [
         {
-          degree: 'BSc (Hons) in Ethical Hacking and Cyber Security',
-          institution: 'Softwarica College of IT and E-Commerce (Coventry University, UK)',
-          location: 'Kathmandu, Nepal',
-          period: '2024 — 2027',
-          details: 'Currently in 4th semester, 2nd year. Relevant coursework: Network Security, Fundamentals of Ethical Hacking, Digital Forensics, Cryptography, Web Application Security, System Administration.'
+          degree: 'BSc (Hons) Ethical Hacking and Cybersecurity',
+          institution: 'Softwarica College of IT and E-commerce',
+          location: 'Dillibazar, Kathmandu',
+          period: '2024–2027',
+          status: 'Undergraduate',
         },
         {
-          degree: '+2 (Higher Secondary), Science Stream',
+          degree: '+2 Higher Secondary, Science Field',
           institution: 'Little Angels College',
-          location: 'Kathmandu, Nepal',
-          period: '2022 — 2024',
-          details: 'Completed Higher Secondary Education in Science.'
+          location: 'Hattiban, Kathmandu',
+          period: '2022–2024',
+          status: 'Completed',
         },
         {
           degree: 'Schooling (SEE)',
           institution: 'Pinnacle Scholars Academy',
-          location: 'Kathmandu, Nepal',
-          period: '2010 — 2022',
-          details: 'Completed Secondary Education Examination.'
-        }
-      ],
-      journey_projects: [
-        {
-          title: 'Home Lab — Simulated Small Office Network with Monitoring',
-          period: '2025 — PRESENT',
-          desc: 'Built a small virtualized network using VMs and Packet Tracer, including a firewall and basic department segmentation. Captured traffic with Wireshark to distinguish normal from suspicious activity.'
+          location: 'Kalanki, Kathmandu',
+          period: '2010–2022',
+          status: 'Completed',
         },
-        {
-          title: 'Blue Team Skill-Building — TryHackMe (Self-Study)',
-          period: '2025 — PRESENT',
-          desc: 'Working through introductory Security Operations / Blue Team rooms covering log analysis, SIEM basics, and phishing/alert triage.'
-        },
-        {
-          title: 'Packet Analysis Practice',
-          period: '2024 — PRESENT',
-          desc: 'Studying network traffic in Wireshark to tell normal activity apart from suspicious activity.'
-        },
-        {
-          title: 'Certification Prep',
-          period: '2025 — PRESENT',
-          desc: 'Preparing for CompTIA Network+, then Security+ and CCNA, alongside degree coursework.'
-        }
       ],
       certifications: [
-        { name: 'ISC2 Certified in Cybersecurity (CC)', status: 'Active' },
-        { name: 'Google Cybersecurity Professional Certificate', status: 'In Progress' },
-        { name: 'Cisco Introduction to Cybersecurity / CCST', status: 'Active' },
-        { name: 'TryHackMe — SOC Level 1 learning path', status: 'In Progress' },
-        { name: 'CompTIA Network+', status: 'Target Certification' },
-        { name: 'Cisco Certified Network Associate (CCNA)', status: 'Target Certification' }
+        {
+          name: '07CTF – Capture The Flag (CTF) Participation Certificate',
+          date: 'September 2026',
+        },
+        {
+          name: 'Four-Day Intensive Learning & Professional Development Workshop',
+          date: '23–26 November 2026',
+        },
       ],
-      reference: {
-        name: 'Suman Shrestha',
-        role: 'SOC Analyst',
-        phone: '+977 9809098099'
-      },
-      soft_skills: [
-        'Attention to detail',
-        'Systematic problem solving',
-        'Clear written reporting',
-        'Calm under pressure',
-        'Quick to learn new tools'
-      ]
-    }
+      projects_soc: [
+        {
+          title: 'Secure Distributed Intrusion Detection System (S-DIDS)',
+          bullets: [
+            'Developed a distributed agent-and-manager prototype that sends simulated security alerts to a central monitoring dashboard.',
+            'Implemented encrypted alert transmission using Fernet and socket-based client-server communication.',
+            'Built a live alert view showing severity details and alert history, with a source-IP blacklist workflow and login-protected manager interface.',
+          ],
+          technologies: 'Python, Tkinter, sockets, Fernet, bcrypt, threading',
+        },
+        {
+          title: 'Ethical Reconnaissance & Network Mapping Tool',
+          bullets: [
+            'Created a Python GUI tool for authorized reconnaissance against a specified IP address or domain.',
+            'Implemented targeted TCP port checks, basic banner grabbing, DNS / subdomain enumeration, and web-directory discovery.',
+            'Added threaded scan execution, result storage, and automatic text scan-report generation.',
+          ],
+          technologies: 'Python, Tkinter, sockets, DNS resolver, Requests, threading',
+        },
+        {
+          title: 'Memory Corruption & Vulnerability Research Labs',
+          bullets: [
+            'Practised low-level C programming and studied stack- and heap-based memory corruption concepts in controlled lab exercises.',
+            'Maintained a separate CVE-2023-0179 proof-of-concept research folder for vulnerability-study purposes.',
+          ],
+          technologies: 'C, Linux, shell scripting',
+        },
+      ],
+      projects_general: [
+        {
+          title: 'Secure Distributed Intrusion Detection System (S-DIDS)',
+          bullets: [
+            'Developed a distributed agent-and-manager prototype that sends simulated security alerts to a central monitoring dashboard.',
+            'Implemented encrypted alert transmission using Fernet, socket-based client-server communication and a login-protected manager interface.',
+            'Built a live alert view with severity details, alert history and a source-IP blacklist workflow; added supporting authentication, data-structure and logic-test modules.',
+          ],
+          technologies: 'Python, Tkinter, sockets, cryptography (Fernet), bcrypt, threading',
+        },
+        {
+          title: 'Ethical Reconnaissance & Network Mapping Tool',
+          bullets: [
+            'Created a Python GUI tool for authorized reconnaissance against a specified IP address or domain.',
+            'Implemented targeted TCP port checks with basic banner grabbing, DNS/subdomain enumeration and web-directory discovery.',
+            'Added threaded scan execution, linked-list result storage and automatic generation of a text scan report.',
+          ],
+          technologies: 'Python, Tkinter, socket, DNS resolver, Requests, threading',
+        },
+        {
+          title: 'Trailblaze – Mountain Biking & Tourism Platform',
+          bullets: [
+            'Developed a full-stack web platform concept connecting mountain-biking riders with trails, rentals, guides and tourism experiences in Nepal.',
+            'Organized the application into separate frontend and backend components, with ongoing development of booking and user-facing features.',
+          ],
+          technologies: 'JavaScript, React, Node.js, Express.js, MySQL',
+        },
+        {
+          title: 'Memory Corruption & Vulnerability Research Labs | Buffer-overflow • Heap-Overflow • Stack-Overflow',
+          bullets: [
+            'Practised low-level C programming and studied stack- and heap-based memory corruption concepts through small lab repositories.',
+            'Maintained a separate CVE-2023-0179 proof-of-concept research folder for vulnerability-study purposes.',
+          ],
+          technologies: 'C, Linux, shell scripting',
+        },
+        {
+          title: 'Bike Website & Web Application Components',
+          bullets: [
+            'Worked on JavaScript/TypeScript web application components, including a React/Vite frontend and a separate Node.js backend repository.',
+            'Backend structure includes routing, middleware, models, controllers and database-related components.',
+          ],
+          technologies: 'JavaScript, TypeScript, React, Vite, Node.js, Express.js',
+        },
+      ],
+    },
   });
 });
 
@@ -185,7 +279,7 @@ router.post('/contact', (req, res) => {
     const result = stmt.run(
       name,
       email,
-      subject || 'SOC Opportunity / Inquiry',
+      subject || 'SOC / Cybersecurity Inquiry',
       inquiry_type || 'General',
       message,
       encrypted ? 1 : 0
@@ -197,7 +291,7 @@ router.post('/contact', (req, res) => {
       success: true,
       ticket_id: ticketId,
       message: 'Transmission successfully logged in database.',
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
@@ -227,36 +321,59 @@ router.post('/terminal-eval', (req, res) => {
   let response = '';
 
   if (cmd === 'help') {
-    response = `AVAILABLE SEC-SHELL COMMANDS:
-  help        - Display list of terminal commands
-  sysinfo     - Display profile of Pratyush Sharma
-  whoami      - Display SOC career objective
-  toolkit     - List tools (Wireshark, Packet Tracer, GNS3)
-  education   - Display education timeline
-  certs       - Display certifications
-  clear       - Clear terminal screen`;
+    response = `Available Commands:
+  • help            - Display this command list
+  • whoami          - Show profile summary for Pratyush Sharma
+  • skills          - List technical skills from CVs
+  • projects        - List selected cybersecurity & development projects
+  • certs           - Display certifications
+  • education       - Display education timeline
+  • resume          - Jump to interactive dual-CV section
+  • contact         - Display contact information
+  • clear           - Clear terminal screen`;
   } else if (cmd === 'whoami' || cmd === 'sysinfo') {
-    response = `[+] ROOT@SECURITY:~$ WHOAMI
-[+] NAME: Pratyush Sharma
-[+] TARGET ROLE: Aspiring SOC Analyst / Defensive Security & Network Security
-[+] COLLEGE: Softwarica College of IT & E-Commerce (Coventry Univ, UK)
-[+] STATUS: 2nd Year (4th Semester) — BSc (Hons) Cyber Security
-[+] LOCATION: Kathmandu, Nepal | Phone: Request a Number
-[+] EMAIL: pratyush929@gmail.com`;
-  } else if (cmd === 'toolkit') {
-    response = `TOOLKIT:
-  - Wireshark
-  - Cisco Packet Tracer · GNS3
-  - VirtualBox / VMware
-  - Security Onion (intro)
-  - TryHackMe (Blue Team / SOC path)`;
+    response = `Name:      Pratyush Sharma
+Role:      Cybersecurity Student | SOC / Blue Team Intern
+Degree:    BSc (Hons) Ethical Hacking and Cybersecurity (2024–2027)
+College:   Softwarica College of IT and E-commerce, Dillibazar, Kathmandu
+Location:  Kalanki, Kathmandu, Nepal
+Email:     spratyush929@gmail.com
+GitHub:    github.com/Pratyush-929`;
+  } else if (cmd === 'skills') {
+    response = `TECHNICAL SKILLS:
+  Defensive Security: Intrusion-detection prototyping, alert monitoring, traffic analysis, vulnerability assessment, threat analysis
+  Networking:         TCP/IP, DNS, client-server architecture, network monitoring, network reconnaissance
+  Tools & Systems:    Wireshark, Nmap, Burp Suite, Linux (Kali Linux), Windows
+  Programming & Dev:  Python, C, JavaScript, Git, GitHub, Tkinter, React.js, Node.js, Express.js, MySQL`;
+  } else if (cmd === 'projects') {
+    response = `PROJECTS:
+  1. Secure Distributed Intrusion Detection System (S-DIDS)
+  2. Ethical Reconnaissance & Network Mapping Tool
+  3. Memory Corruption & Vulnerability Research Labs (CVE-2023-0179 study)
+  4. Trailblaze – Mountain Biking & Tourism Platform
+  5. Bike Website & Web Application Components`;
+  } else if (cmd === 'certs') {
+    response = `CERTIFICATIONS:
+  1. 07CTF – Capture The Flag (CTF) Participation Certificate | September 2026
+  2. Four-Day Intensive Learning & Professional Development Workshop | 23–26 November 2026`;
   } else if (cmd === 'education') {
-    response = `EDUCATION TIMELINE:
-  1. BSc (Hons) Ethical Hacking & Cyber Security (2024 - 2027) | Softwarica College
-  2. +2 Science (2022 - 2024) | Little Angels College, Kathmandu
-  3. Schooling SEE (2010 - 2022) | Pinnacle Scholars Academy, Kathmandu`;
+    response = `EDUCATION:
+  1. BSc (Hons) Ethical Hacking and Cybersecurity (2024–2027)
+     Softwarica College of IT and E-commerce, Dillibazar, Kathmandu
+  2. +2 Higher Secondary, Science Field (2022–2024)
+     Little Angels College, Hattiban, Kathmandu
+  3. Schooling (SEE) (2010–2022)
+     Pinnacle Scholars Academy, Kalanki, Kathmandu`;
+  } else if (cmd === 'contact') {
+    response = `CONTACT:
+  Email:    spratyush929@gmail.com
+  Location: Kalanki, Kathmandu
+  GitHub:   https://github.com/Pratyush-929
+  LinkedIn: https://www.linkedin.com/in/pratyush-sharma-01673a326/`;
+  } else if (cmd === 'resume') {
+    response = `Redirecting view to #resume...`;
   } else {
-    response = `zsh: command not found: ${command}. Type 'help' for available commands.`;
+    response = `Command not recognized: "${command}". Type "help" for available commands.`;
   }
 
   res.json({ success: true, output: response });

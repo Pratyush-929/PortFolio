@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
-import { Mail, Send, CheckCircle, AlertCircle, Phone, MapPin, Shield } from 'lucide-react';
+import { Mail, CheckCircle, MapPin } from 'lucide-react';
+import { GitHubIcon, LinkedInIcon } from './SocialIcons';
+import { profileInfo } from '../data/portfolioData';
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    inquiry_type: 'SOC / Defensive Security Opportunity',
+    inquiry_type: 'SOC / Blue Team Internship',
     message: '',
     encrypted: false
   });
@@ -45,19 +47,20 @@ export default function ContactSection() {
       }
 
       if (!json || !json.success) {
-        const ticketId = 'SEC-GH-' + Math.floor(1000 + Math.random() * 9000);
+        const ticket_id = 'SEC-GH-' + Math.floor(1000 + Math.random() * 9000);
         json = {
           success: true,
-          ticketId,
-          hash: 'SHA256:' + Math.random().toString(36).substring(2, 10).toUpperCase(),
-          status: 'TRANSMITTED_OFFLINE',
-          message: 'Message securely transmitted and logged to client session!'
+          ticket_id,
+          timestamp: new Date().toISOString(),
+          message: 'Message logged to local browser session (backend offline).'
         };
         try {
           const stored = JSON.parse(localStorage.getItem('portfolio_messages') || '[]');
-          stored.push({ ...formData, ticketId, date: new Date().toISOString() });
+          stored.push({ ...formData, ticket_id, date: json.timestamp });
           localStorage.setItem('portfolio_messages', JSON.stringify(stored));
-        } catch (_) {}
+        } catch {
+          // ignore storage quota errors
+        }
       }
 
       setTicketResult(json);
@@ -66,7 +69,7 @@ export default function ContactSection() {
         name: '',
         email: '',
         subject: '',
-        inquiry_type: 'SOC / Defensive Security Opportunity',
+        inquiry_type: 'SOC / Blue Team Internship',
         message: '',
         encrypted: false
       });
@@ -80,53 +83,65 @@ export default function ContactSection() {
   return (
     <section id="contact" className="section section-alt">
       <div className="container">
-        
+
         <div className="grid-2" style={{ gridTemplateColumns: '0.9fr 1.1fr', gap: '2.5rem' }}>
-          
+
           {/* Left Contact Information */}
           <div>
             <div className="section-tag">
               <Mail size={16} />
               <span>Get In Touch</span>
             </div>
-            <h2 className="section-title">Initiate Contact</h2>
+            <h2 className="section-title">Contact</h2>
             <p className="section-subtitle" style={{ marginBottom: '2rem' }}>
-              Available for entry-level SOC Analyst roles, internships, defensive security collaborations, and network monitoring engagements.
+              Seeking a SOC / Blue Team internship and open to cybersecurity and web development opportunities.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.25rem' }}>
-                <div style={{ padding: '0.75rem', borderRadius: '8px', background: 'var(--accent-emerald-light)', color: 'var(--accent-emerald)' }}>
-                  <Mail size={22} />
+              <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.15rem' }}>
+                <div style={{ padding: '0.7rem', borderRadius: '8px', background: 'var(--accent-emerald-light)', color: 'var(--accent-emerald)' }}>
+                  <Mail size={20} />
                 </div>
                 <div>
-                  <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>DIRECT EMAIL</div>
-                  <a href="mailto:pratyush929@gmail.com" style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    pratyush929@gmail.com
+                  <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>EMAIL</div>
+                  <a href={`mailto:${profileInfo.email}`} style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    {profileInfo.email}
                   </a>
                 </div>
               </div>
 
-              <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.25rem' }}>
-                <div style={{ padding: '0.75rem', borderRadius: '8px', background: 'var(--accent-cyan-light)', color: 'var(--accent-cyan)' }}>
-                  <Phone size={22} />
+              <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.15rem' }}>
+                <div style={{ padding: '0.7rem', borderRadius: '8px', background: 'var(--accent-cyan-light)', color: 'var(--accent-cyan)' }}>
+                  <GitHubIcon size={20} />
                 </div>
                 <div>
-                  <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>PHONE / WHATSAPP</div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    Request a Number
-                  </div>
+                  <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>GITHUB</div>
+                  <a href={profileInfo.githubUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    github.com/{profileInfo.githubHandle}
+                  </a>
                 </div>
               </div>
 
-              <div className="card" style={{ display: 'flex', itemsAlign: 'center', gap: '1rem', padding: '1.25rem' }}>
-                <div style={{ padding: '0.75rem', borderRadius: '8px', background: 'var(--bg-tertiary)', color: 'var(--text-primary)' }}>
-                  <MapPin size={22} />
+              <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.15rem' }}>
+                <div style={{ padding: '0.7rem', borderRadius: '8px', background: 'var(--bg-tertiary)', color: 'var(--text-primary)' }}>
+                  <LinkedInIcon size={20} />
                 </div>
                 <div>
-                  <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 700 }}>LOCATION</div>
+                  <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>LINKEDIN</div>
+                  <a href={profileInfo.linkedinUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                    {profileInfo.linkedinLabel}
+                  </a>
+                </div>
+              </div>
+
+              <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.15rem' }}>
+                <div style={{ padding: '0.7rem', borderRadius: '8px', background: 'var(--bg-tertiary)', color: 'var(--text-primary)' }}>
+                  <MapPin size={20} />
+                </div>
+                <div>
+                  <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>LOCATION</div>
                   <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                    Kathmandu, Nepal
+                    {profileInfo.location}
                   </div>
                 </div>
               </div>
@@ -141,9 +156,9 @@ export default function ContactSection() {
                 <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--accent-emerald-light)', color: 'var(--accent-emerald)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}>
                   <CheckCircle size={32} />
                 </div>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.5rem' }}>Transmission Sent</h3>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '0.5rem' }}>Message Sent</h3>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
-                  Your message has been logged directly into the SQLite database.
+                  {ticketResult.message || 'Your message has been logged.'}
                 </p>
 
                 <div className="font-mono" style={{ padding: '1rem', background: 'var(--bg-primary)', borderRadius: '8px', border: '1px solid var(--card-border)', maxWidth: '320px', margin: '0 auto 1.5rem', fontSize: '0.85rem' }}>
@@ -177,7 +192,7 @@ export default function ContactSection() {
                       required
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder="Alex Vance"
+                      placeholder="Your name"
                       className="form-input"
                     />
                   </div>
@@ -190,7 +205,7 @@ export default function ContactSection() {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="alex@company.com"
+                      placeholder="you@company.com"
                       className="form-input"
                     />
                   </div>
@@ -205,10 +220,10 @@ export default function ContactSection() {
                       onChange={handleChange}
                       className="form-select"
                     >
-                      <option value="SOC / Defensive Security Opportunity">SOC / Defensive Security Opportunity</option>
-                      <option value="Internship Inquiry">Internship Inquiry</option>
-                      <option value="Network Vulnerability Assessment">Network Vulnerability Assessment</option>
-                      <option value="General Technical Inquiry">General Technical Inquiry</option>
+                      <option value="SOC / Blue Team Internship">SOC / Blue Team Internship</option>
+                      <option value="Cybersecurity Collaboration">Cybersecurity Collaboration</option>
+                      <option value="Web Development Project">Web Development Project</option>
+                      <option value="General Inquiry">General Inquiry</option>
                     </select>
                   </div>
 
@@ -219,21 +234,21 @@ export default function ContactSection() {
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      placeholder="e.g. Entry Level SOC Role"
+                      placeholder="e.g. SOC / Blue Team Internship"
                       className="form-input"
                     />
                   </div>
                 </div>
 
                 <div className="form-group">
-                  <label className="form-label">MESSAGE TRANSMISSION *</label>
+                  <label className="form-label">MESSAGE *</label>
                   <textarea
                     name="message"
                     required
                     rows="4"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Provide details regarding SOC role, network audit scope, or general inquiry..."
+                    placeholder="Write your message here..."
                     className="form-textarea"
                   ></textarea>
                 </div>
@@ -244,7 +259,7 @@ export default function ContactSection() {
                   className="btn btn-primary"
                   style={{ width: '100%', padding: '0.85rem', fontSize: '0.9rem' }}
                 >
-                  {submitting ? 'Logging Transmission...' : 'Transmit Message to Database'}
+                  {submitting ? 'Sending Message...' : 'Send Message'}
                 </button>
               </form>
             )}

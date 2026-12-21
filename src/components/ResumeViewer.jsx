@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { FileText, Printer, Copy, Check, Mail, MapPin, Phone, Shield, ExternalLink, Code } from 'lucide-react';
-import { LinkedInIcon, GitHubIcon } from './SocialIcons';
+import { FileText, Printer, Copy, Check, Shield, Layers } from 'lucide-react';
 import { initialResume } from '../data/portfolioData';
 
 export default function ResumeViewer() {
   const [resumeData, setResumeData] = useState(initialResume);
-  const [loading, setLoading] = useState(false);
+  const [activeCv, setActiveCv] = useState('soc');
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -29,60 +28,62 @@ export default function ResumeViewer() {
     window.print();
   };
 
+  const { profile, skills, education, certifications, projects_soc, projects_general } = resumeData;
+  const isSoc = activeCv === 'soc';
+  const activeSummary = isSoc ? profile.summary_soc : profile.summary_general;
+  const activeProjects = isSoc ? projects_soc : projects_general;
+  const activeSkills = isSoc ? skills.soc : skills.general;
+
   const handleCopyMarkdown = () => {
-    if (!resumeData) return;
-    const { profile, education, certifications, journey_projects } = resumeData;
-    
-    let md = `# CURRICULUM VITAE — ${profile.name.toUpperCase()}\n`;
-    md += `**${profile.role}**\n`;
-    md += `Email: ${profile.email} | Phone: ${profile.phone} | Location: ${profile.location}\n\n`;
-    md += `## Profile\n${profile.summary}\n\n`;
-    md += `## Objective\n${profile.career_objective}\n\n`;
-    md += `## Education\n`;
-    education.forEach(edu => {
-      md += `### ${edu.degree} (${edu.period})\n`;
-      md += `- ${edu.institution}, ${edu.location}\n`;
+    const title = isSoc
+      ? `${profile.name} — SOC / Blue Team Intern CV`
+      : `${profile.name} — General Cybersecurity & Development CV`;
+
+    let md = `# ${title}\n`;
+    md += `${profile.location} | ${profile.email} | GitHub: github.com/${profile.github} | LinkedIn: ${profile.linkedin}\n\n`;
+    md += `## Summary\n${activeSummary}\n\n`;
+    md += `## Technical Skills\n`;
+    activeSkills.forEach((group) => {
+      md += `- **${group.label}:** ${group.items.join(', ')}\n`;
     });
     md += `\n## Projects\n`;
-    journey_projects.forEach(proj => md += `- **${proj.title}** (${proj.period}): ${proj.desc}\n`);
+    activeProjects.forEach((proj) => {
+      md += `### ${proj.title}\n`;
+      proj.bullets.forEach((b) => (md += `- ${b}\n`));
+      md += `*Technologies: ${proj.technologies}*\n\n`;
+    });
+    md += `## Education\n`;
+    education.forEach((edu) => {
+      md += `- **${edu.degree}** (${edu.period}) — ${edu.institution}, ${edu.location}\n`;
+    });
     md += `\n## Certifications\n`;
-    certifications.forEach(cert => md += `- ${cert.name} [${cert.status}]\n`);
+    certifications.forEach((cert) => {
+      md += `- **${cert.name}** | ${cert.date}\n`;
+    });
 
     navigator.clipboard.writeText(md);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  if (loading) {
-    return (
-      <section id="resume" className="section">
-        <div className="container font-mono" style={{ textAlign: 'center', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-          ⏳ Formatting Official CV Document...
-        </div>
-      </section>
-    );
-  }
-
-  const { profile, toolkit, key_modules, education, journey_projects, certifications, reference, soft_skills } = resumeData;
-
   return (
-    <section id="resume" className="section">
+    <section id="resume" className="section section-alt">
       <div className="container">
-        
+
         {/* Top Header & Actions Bar */}
-        <div className="no-print" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '2rem', gap: '1rem' }}>
+        <div className="no-print" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: '1.5rem', gap: '1rem' }}>
           <div>
             <div className="section-tag">
               <FileText size={16} />
-              <span>Official CV & Profile</span>
+              <span>Official CVs</span>
             </div>
             <h2 className="section-title">Curriculum Vitae</h2>
             <p className="section-subtitle">
-              Exact replica of official CV formatted for entry-level SOC Analyst evaluation & security hiring.
+              Switch between both versions of my CV — tailored for SOC / Blue Team internships and general cybersecurity &amp; development roles.
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <button onClick={handleCopyMarkdown} className="btn btn-secondary">
               {copied ? <Check size={16} style={{ color: 'var(--accent-emerald)' }} /> : <Copy size={16} />}
               <span>{copied ? 'Copied MD' : 'Copy MD'}</span>
@@ -90,217 +91,207 @@ export default function ResumeViewer() {
 
             <button onClick={handlePrint} className="btn btn-primary">
               <Printer size={16} />
-              <span>Export PDF / Print CV</span>
+              <span>Export PDF / Print</span>
             </button>
           </div>
         </div>
 
-        {/* 2-Column Exact CV Document Layout (Screenshots 2 & 3 reproduction) */}
+        {/* Dual-CV Switcher */}
+        <div className="no-print" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+          <button
+            onClick={() => setActiveCv('soc')}
+            className={isSoc ? 'btn btn-primary' : 'btn btn-secondary'}
+          >
+            <Shield size={15} />
+            <span>SOC / Blue Team Intern CV</span>
+          </button>
+          <button
+            onClick={() => setActiveCv('general')}
+            className={!isSoc ? 'btn btn-primary' : 'btn btn-secondary'}
+          >
+            <Layers size={15} />
+            <span>General Cybersecurity &amp; Dev CV</span>
+          </button>
+        </div>
+
+        {/* Clean Printable CV Document */}
         <div className="cv-document">
-          
-          {/* Top Banner */}
-          <div className="cv-top-banner">
-            <div className="cv-top-whoami">ROOT@SECURITY:~$ WHOAMI</div>
-            <h1 className="cv-top-name">{profile.name}</h1>
-            <div className="cv-top-role">{profile.role}</div>
-            
-            <div className="cv-top-meta-row">
-              <span>2nd Year <strong>4TH SEMESTER</strong></span>
-              <span>•</span>
-              <span><strong>6+</strong> CERTIFICATIONS</span>
-              <span>•</span>
-              <span><strong>3</strong> LANGUAGES</span>
-              <span>•</span>
-              <span><strong>SOC</strong> CAREER TARGET</span>
+
+          {/* Top Header */}
+          <div style={{
+            padding: '2rem 2.25rem 1.5rem',
+            borderBottom: '2px solid #0f3b66',
+            background: '#ffffff',
+            color: '#0f172a',
+          }}>
+            <h1 style={{
+              fontSize: '2rem',
+              fontWeight: 800,
+              color: '#0f2f57',
+              lineHeight: 1.2,
+              marginBottom: '0.25rem',
+            }}>
+              {profile.name}
+            </h1>
+            {isSoc && (
+              <div style={{
+                fontSize: '0.88rem',
+                fontWeight: 700,
+                color: '#1d4ed8',
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
+                marginBottom: '0.6rem',
+              }}>
+                {profile.role}
+              </div>
+            )}
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.4rem 0.9rem',
+              fontSize: '0.83rem',
+              color: '#475569',
+            }}>
+              <span>{profile.location}</span>
+              <span>|</span>
+              <a href={`mailto:${profile.email}`} style={{ color: '#1d4ed8', fontWeight: 500 }}>
+                {profile.email}
+              </a>
+              <span>|</span>
+              <a href={profile.github_url} target="_blank" rel="noopener noreferrer" style={{ color: '#1d4ed8', fontWeight: 500 }}>
+                github.com/{profile.github}
+              </a>
+              <span>|</span>
+              <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" style={{ color: '#1d4ed8', fontWeight: 500 }}>
+                {profile.linkedin}
+              </a>
             </div>
           </div>
 
-          {/* 2-Column Layout */}
-          <div className="cv-body-layout">
-            
-            {/* Left Sidebar */}
-            <div className="cv-sidebar">
-              
-              {/* Focus Split */}
-              <div className="cv-sidebar-section">
-                <div className="cv-sidebar-title">FOCUS SPLIT (SELF-ASSESSED)</div>
-                <ul className="cv-sidebar-list">
-                  <li>• Network / Defensive: <strong>55%</strong></li>
-                  <li>• SOC & Monitoring: <strong>30%</strong></li>
-                  <li>• Other Domains: <strong>15%</strong></li>
-                </ul>
-              </div>
+          {/* CV Body */}
+          <div className="cv-main-content" style={{ padding: '1.75rem 2.25rem 2.25rem' }}>
 
-              {/* Languages */}
-              <div className="cv-sidebar-section">
-                <div className="cv-sidebar-title">LANGUAGES</div>
-                <ul className="cv-sidebar-list">
-                  {profile.languages.map((lang, idx) => (
-                    <li key={idx}><strong>{lang.name}</strong> — {lang.status}</li>
-                  ))}
-                </ul>
+            {/* Professional Summary */}
+            <div className="cv-main-section">
+              <div className="cv-main-title" style={{ borderBottomColor: '#1d4ed8' }}>
+                {isSoc ? 'Professional Summary' : 'Profile Summary'}
               </div>
-
-              {/* Toolkit */}
-              <div className="cv-sidebar-section">
-                <div className="cv-sidebar-title">TOOLKIT</div>
-                <ul className="cv-sidebar-list">
-                  {toolkit.map((item, idx) => (
-                    <li key={idx}>• {item}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Key Modules */}
-              <div className="cv-sidebar-section">
-                <div className="cv-sidebar-title">KEY MODULES</div>
-                <ul className="cv-sidebar-list">
-                  {key_modules.map((item, idx) => (
-                    <li key={idx}>• {item}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Certifications */}
-              <div className="cv-sidebar-section">
-                <div className="cv-sidebar-title">CERTIFICATIONS</div>
-                <ul className="cv-sidebar-list">
-                  {certifications.map((cert, idx) => (
-                    <li key={idx} style={{ marginBottom: '0.5rem' }}>
-                      • {cert.name} <em>({cert.status})</em>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Contact */}
-              <div className="cv-sidebar-section">
-                <div className="cv-sidebar-title">CONTACT</div>
-                <ul className="cv-sidebar-list">
-                  <li>📍 {profile.location}</li>
-                  <li>📞 {profile.phone}</li>
-                  <li>✉️ {profile.email}</li>
-                  <li>🔗 linkedin.com/in/pratyush-sharma</li>
-                  <li>💻 github.com/Pratyush-929</li>
-                </ul>
-              </div>
-
-              {/* Reference */}
-              <div>
-                <div className="cv-sidebar-title">REFERENCE</div>
-                <div style={{ fontSize: '0.85rem' }}>
-                  <strong>{reference.name}</strong> — {reference.role}<br />
-                  {reference.phone}
-                </div>
-              </div>
-
+              <p style={{ fontSize: '0.9rem', lineHeight: 1.65, color: '#334155' }}>
+                {activeSummary}
+              </p>
             </div>
 
-            {/* Right Main Content Column */}
-            <div className="cv-main-content">
-              
-              {/* Profile & Objective */}
-              <div className="cv-main-section">
-                <div className="cv-main-title">PROFILE & CAREER OBJECTIVE</div>
-                <p style={{ fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '0.75rem' }}>
-                  {profile.summary}
-                </p>
-                <div style={{ padding: '0.85rem', background: '#f8fafc', borderLeft: '3px solid #059669', fontSize: '0.85rem', color: '#334155' }}>
-                  <strong>Objective:</strong> {profile.career_objective}
-                </div>
+            {/* Technical Skills */}
+            <div className="cv-main-section">
+              <div className="cv-main-title" style={{ borderBottomColor: '#1d4ed8' }}>
+                {isSoc ? 'Technical Skills' : 'Skills'}
               </div>
-
-              {/* Self-Study Progress */}
-              <div className="cv-main-section">
-                <div className="cv-main-title">SELF-STUDY PROGRESS & COMPETENCIES</div>
-                
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                  <div>
-                    <div style={{ display: 'flex', justifyBetween: 'space-between', fontSize: '0.8rem', fontWeight: 700 }}>
-                      <span>Networking (TCP/IP, VLANs, Routing)</span>
-                      <span className="font-mono" style={{ color: '#059669' }}>80%</span>
+              {isSoc ? (
+                <div style={{ border: '1px solid #e2e8f0', borderRadius: '6px', overflow: 'hidden' }}>
+                  {activeSkills.map((group, idx) => (
+                    <div
+                      key={group.label}
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'minmax(160px, 220px) 1fr',
+                        borderBottom: idx === activeSkills.length - 1 ? 'none' : '1px solid #e2e8f0',
+                        fontSize: '0.86rem',
+                      }}
+                    >
+                      <div style={{
+                        padding: '0.7rem 0.9rem',
+                        fontWeight: 700,
+                        color: '#0f2f57',
+                        background: '#f8fafc',
+                        borderRight: '1px solid #e2e8f0',
+                      }}>
+                        {group.label}
+                      </div>
+                      <div style={{ padding: '0.7rem 0.9rem', color: '#334155' }}>
+                        {group.items.join(', ')}
+                      </div>
                     </div>
-                    <div className="cv-progress-bar"><div className="cv-progress-fill" style={{ width: '80%' }}></div></div>
+                  ))}
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.88rem', color: '#334155' }}>
+                  {activeSkills.map((group) => (
+                    <div key={group.label}>
+                      <strong style={{ color: '#0f2f57' }}>{group.label}:</strong> {group.items.join(', ')}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Projects */}
+            <div className="cv-main-section">
+              <div className="cv-main-title" style={{ borderBottomColor: '#1d4ed8' }}>
+                {isSoc ? 'Selected Projects' : 'Projects'}
+              </div>
+              {activeProjects.map((proj) => (
+                <div key={proj.title} className="cv-item-box">
+                  <div className="cv-item-title" style={{ color: '#0f172a', marginBottom: '0.35rem' }}>
+                    {proj.title}
                   </div>
-
-                  <div>
-                    <div style={{ display: 'flex', justifyBetween: 'space-between', fontSize: '0.8rem', fontWeight: 700 }}>
-                      <span>Firewalls & VPNs</span>
-                      <span className="font-mono" style={{ color: '#059669' }}>75%</span>
-                    </div>
-                    <div className="cv-progress-bar"><div className="cv-progress-fill" style={{ width: '75%' }}></div></div>
-                  </div>
-
-                  <div>
-                    <div style={{ display: 'flex', justifyBetween: 'space-between', fontSize: '0.8rem', fontWeight: 700 }}>
-                      <span>Packet Analysis (Wireshark)</span>
-                      <span className="font-mono" style={{ color: '#059669' }}>75%</span>
-                    </div>
-                    <div className="cv-progress-bar"><div className="cv-progress-fill" style={{ width: '75%' }}></div></div>
-                  </div>
-
-                  <div>
-                    <div style={{ display: 'flex', justifyBetween: 'space-between', fontSize: '0.8rem', fontWeight: 700 }}>
-                      <span>Windows & Linux Administration</span>
-                      <span className="font-mono" style={{ color: '#059669' }}>60%</span>
-                    </div>
-                    <div className="cv-progress-bar"><div className="cv-progress-fill" style={{ width: '60%' }}></div></div>
-                  </div>
-
-                  <div>
-                    <div style={{ display: 'flex', justifyBetween: 'space-between', fontSize: '0.8rem', fontWeight: 700 }}>
-                      <span>SIEM / Log Analysis (Introductory)</span>
-                      <span className="font-mono" style={{ color: '#059669' }}>40%</span>
-                    </div>
-                    <div className="cv-progress-bar"><div className="cv-progress-fill" style={{ width: '40%' }}></div></div>
+                  <ul style={{
+                    paddingLeft: '1.2rem',
+                    fontSize: '0.85rem',
+                    color: '#334155',
+                    lineHeight: 1.6,
+                    marginBottom: '0.35rem',
+                  }}>
+                    {proj.bullets.map((bullet, idx) => (
+                      <li key={idx} style={{ marginBottom: '0.2rem' }}>{bullet}</li>
+                    ))}
+                  </ul>
+                  <div style={{ fontSize: '0.82rem', color: '#475569', fontStyle: 'italic' }}>
+                    <strong style={{ fontStyle: 'normal', color: '#0f2f57' }}>Technologies:</strong> {proj.technologies}
                   </div>
                 </div>
-              </div>
+              ))}
+            </div>
 
-              {/* Journey & Project History */}
-              <div className="cv-main-section">
-                <div className="cv-main-title">JOURNEY & PROJECT HISTORY</div>
-                
-                {journey_projects.map((proj, idx) => (
-                  <div key={idx} className="cv-item-box">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                      <div className="cv-item-title">{proj.title}</div>
-                      <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#059669', fontWeight: 700 }}>{proj.period}</div>
+            {/* Education */}
+            <div className="cv-main-section">
+              <div className="cv-main-title" style={{ borderBottomColor: '#1d4ed8' }}>
+                Education
+              </div>
+              {education.map((edu, idx) => (
+                <div key={idx} className="cv-item-box" style={{ paddingBottom: '0.85rem', marginBottom: '0.85rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <div className="cv-item-title">{edu.degree}</div>
+                    <div style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: '#64748b', fontWeight: 600 }}>
+                      {edu.period}
                     </div>
-                    <p className="cv-item-desc" style={{ marginTop: '0.25rem' }}>{proj.desc}</p>
+                  </div>
+                  <div style={{ fontSize: '0.84rem', color: '#475569', marginTop: '0.15rem' }}>
+                    {edu.institution}, {edu.location}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Certifications */}
+            <div>
+              <div className="cv-main-title" style={{ borderBottomColor: '#1d4ed8' }}>
+                Certifications
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.88rem', color: '#334155' }}>
+                {certifications.map((cert) => (
+                  <div key={cert.name}>
+                    <strong style={{ color: '#0f172a' }}>{cert.name}</strong>
+                    <span style={{ color: '#64748b' }}> | {cert.date}</span>
                   </div>
                 ))}
               </div>
-
-              {/* Education */}
-              <div className="cv-main-section">
-                <div className="cv-main-title">EDUCATION</div>
-                
-                {education.map((edu, idx) => (
-                  <div key={idx} className="cv-item-box">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                      <div className="cv-item-title">{edu.degree}</div>
-                      <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: '#64748b' }}>{edu.period}</div>
-                    </div>
-                    <div className="cv-item-sub">{edu.institution}</div>
-                    <p className="cv-item-desc">{edu.details}</p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Soft Skills */}
-              <div>
-                <div className="cv-main-title">ADDITIONAL INFORMATION & SOFT SKILLS</div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  {soft_skills.map((skill, idx) => (
-                    <span key={idx} style={{ padding: '0.35rem 0.75rem', borderRadius: '6px', background: '#f1f5f9', border: '1px solid #cbd5e1', fontSize: '0.8rem', fontWeight: 600 }}>
-                      ✓ {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
             </div>
+
+            {isSoc && (
+              <div style={{ marginTop: '1.75rem', textAlign: 'right', fontSize: '0.76rem', color: '#64748b' }}>
+                {profile.footer_tag}
+              </div>
+            )}
 
           </div>
 

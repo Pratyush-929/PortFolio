@@ -1,316 +1,350 @@
+export const profileInfo = {
+  name: 'Pratyush Sharma',
+  headlineRole: 'Cybersecurity Student | SOC / Blue Team Intern',
+  location: 'Kalanki, Kathmandu, Nepal',
+  email: 'spratyush929@gmail.com',
+  githubHandle: 'Pratyush-929',
+  githubUrl: 'https://github.com/Pratyush-929',
+  linkedinLabel: 'linkedin/PratyushSharma',
+  linkedinUrl: 'https://www.linkedin.com/in/pratyush-sharma-01673a326/',
+  summarySoc:
+    'Cybersecurity and Ethical Hacking undergraduate with hands-on experience in Python programming, networking, and building an intrusion-detection prototype. Developed a distributed monitoring system with centralized security alerts, encrypted communication, alert history, and a source-IP blacklist workflow. Familiar with Linux, TCP/IP, Wireshark, Nmap, and vulnerability assessment. Seeking a SOC / Blue Team internship to build practical experience in security monitoring, threat detection, and incident investigation.',
+  summaryGeneral:
+    'Cybersecurity and Ethical Hacking student with hands-on experience in Python programming, network reconnaissance, vulnerability assessment, and intrusion detection. Skilled in Linux, networking, and web development, with a strong interest in ethical hacking, threat analysis, and information security. Eager to apply technical skills and continuously develop practical cybersecurity expertise.',
+  education: [
+    {
+      degree: 'BSc (Hons) Ethical Hacking and Cybersecurity',
+      institution: 'Softwarica College of IT and E-commerce',
+      location: 'Dillibazar, Kathmandu',
+      period: '2024–2027',
+      status: 'Undergraduate',
+    },
+    {
+      degree: '+2 Higher Secondary, Science Field',
+      institution: 'Little Angels College',
+      location: 'Hattiban, Kathmandu',
+      period: '2022–2024',
+      status: 'Completed',
+    },
+    {
+      degree: 'Schooling (SEE)',
+      institution: 'Pinnacle Scholars Academy',
+      location: 'Kalanki, Kathmandu',
+      period: '2010–2022',
+      status: 'Completed',
+    },
+  ],
+};
+
 export const initialStats = {
-  projects_count: 4,
-  certs_count: 6,
-  advisories_count: 4,
-  uptime: '99.98%',
-  status: 'ACTIVE_MONITORING',
-  active_flags: 3
+  projects_count: 5,
+  certifications_count: 2,
+  education_period: '2024–2027',
+  target_role: 'SOC / Blue Team Intern',
 };
 
 export const initialProjects = [
   {
     id: 1,
-    title: 'Home Lab — Simulated Small Office Network',
+    title: 'Secure Distributed Intrusion Detection System (S-DIDS)',
     category: 'Defensive Security',
-    description: 'Built a virtualized network using VMs and Cisco Packet Tracer, including a firewall and department segmentation. Captured traffic with Wireshark to distinguish normal from suspicious activity.',
-    tech_stack: 'VMs, Cisco Packet Tracer, Wireshark, Firewall, GNS3',
-    period: '2025 — Present',
-    stars: 12,
-    forks: 3,
+    description:
+      'Developed a distributed agent-and-manager prototype that sends simulated security alerts to a central monitoring dashboard with encrypted alert transmission using Fernet, socket-based client-server communication, and a login-protected manager interface.',
+    highlights: [
+      'Developed a distributed agent-and-manager prototype that sends simulated security alerts to a central monitoring dashboard.',
+      'Implemented encrypted alert transmission using Fernet and socket-based client-server communication.',
+      'Built a live alert view showing severity details and alert history, with a source-IP blacklist workflow and login-protected manager interface.',
+      'Added supporting authentication, data-structure and logic-test modules.',
+    ],
+    tech_stack: 'Python, Tkinter, sockets, cryptography (Fernet), bcrypt, threading',
+    period: 'SOC & Security Project',
     github_url: 'https://github.com/Pratyush-929',
     demo_url: null,
-    featured: 1
+    featured: 1,
   },
   {
     id: 2,
-    title: 'Blue Team Skill-Building — TryHackMe SOC Path',
-    category: 'SOC & SIEM Labs',
-    description: 'Working through SOC Level 1 rooms on TryHackMe covering log analysis, SIEM basics, Security Onion, and phishing/alert triage. Currently Top 1% global ranking.',
-    tech_stack: 'TryHackMe, SIEM, Security Onion, Log Analysis',
-    period: '2025 — Present',
-    stars: 8,
-    forks: 2,
-    github_url: 'https://tryhackme.com/p/spratyush929',
-    demo_url: 'https://tryhackme.com/p/spratyush929',
-    featured: 1
+    title: 'Ethical Reconnaissance & Network Mapping Tool',
+    category: 'Network Reconnaissance',
+    description:
+      'Created a Python GUI tool for authorized reconnaissance against a specified IP address or domain, featuring targeted TCP port checks, banner grabbing, DNS/subdomain enumeration, and web-directory discovery.',
+    highlights: [
+      'Created a Python GUI tool for authorized reconnaissance against a specified IP address or domain.',
+      'Implemented targeted TCP port checks with basic banner grabbing, DNS / subdomain enumeration, and web-directory discovery.',
+      'Added threaded scan execution, linked-list result storage, and automatic generation of a text scan report.',
+    ],
+    tech_stack: 'Python, Tkinter, sockets, DNS resolver, Requests, threading',
+    period: 'Security Tooling Project',
+    github_url: 'https://github.com/Pratyush-929',
+    demo_url: null,
+    featured: 1,
   },
   {
     id: 3,
-    title: 'Packet Analysis & Network Traffic Practice',
-    category: 'Network Security',
-    description: 'Studying network traffic in Wireshark to differentiate normal activity from suspicious patterns and isolating protocol anomalies.',
-    tech_stack: 'Wireshark, TCP/IP, Packet Analysis, Networking',
-    period: '2024 — Present',
-    stars: 5,
-    forks: 1,
+    title: 'Memory Corruption & Vulnerability Research Labs',
+    category: 'Vulnerability Research',
+    description:
+      'Practised low-level C programming and studied stack- and heap-based memory corruption concepts through controlled lab exercises, alongside a separate CVE-2023-0179 proof-of-concept research folder for vulnerability-study purposes.',
+    highlights: [
+      'Buffer-overflow, Heap-Overflow, and Stack-Overflow study exercises in controlled lab repositories.',
+      'Practised low-level C programming and studied stack- and heap-based memory corruption concepts.',
+      'Maintained a separate CVE-2023-0179 proof-of-concept research folder for vulnerability-study purposes.',
+    ],
+    tech_stack: 'C, Linux, shell scripting',
+    period: 'Research Labs',
     github_url: 'https://github.com/Pratyush-929',
     demo_url: null,
-    featured: 1
+    featured: 1,
   },
   {
     id: 4,
-    title: 'Certification Prep (CompTIA Network+ & CCNA)',
-    category: 'Certification Prep',
-    description: 'Preparing for CompTIA Network+, Security+ and CCNA alongside degree coursework at Softwarica College.',
-    tech_stack: 'CompTIA Network+, CCNA, Subnetting, Routing, VLANs',
-    period: '2025 — Present',
-    stars: 3,
-    forks: 0,
+    title: 'Trailblaze – Mountain Biking & Tourism Platform',
+    category: 'Full-Stack Web Dev',
+    description:
+      'Developed a full-stack web platform concept connecting mountain-biking riders with trails, rentals, guides and tourism experiences in Nepal.',
+    highlights: [
+      'Developed a full-stack web platform concept connecting mountain-biking riders with trails, rentals, guides and tourism experiences in Nepal.',
+      'Organized the application into separate frontend and backend components, with ongoing development of booking and user-facing features.',
+    ],
+    tech_stack: 'JavaScript, React, Node.js, Express.js, MySQL',
+    period: 'Web Development Project',
     github_url: 'https://github.com/Pratyush-929',
     demo_url: null,
-    featured: 1
-  }
+    featured: 1,
+  },
+  {
+    id: 5,
+    title: 'Bike Website & Web Application Components',
+    category: 'Web Development',
+    description:
+      'Worked on JavaScript/TypeScript web application components, including a React/Vite frontend and a separate Node.js backend repository.',
+    highlights: [
+      'Worked on JavaScript/TypeScript web application components, including a React/Vite frontend and a separate Node.js backend repository.',
+      'Backend structure includes routing, middleware, models, controllers and database-related components.',
+    ],
+    tech_stack: 'JavaScript, TypeScript, React, Vite, Node.js, Express.js',
+    period: 'Web Components Project',
+    github_url: 'https://github.com/Pratyush-929',
+    demo_url: null,
+    featured: 0,
+  },
 ];
 
 export const initialCertifications = [
   {
     id: 1,
-    title: 'ISC2 Certified in Cybersecurity (CC)',
-    issuer: 'ISC2',
-    status: 'ACTIVE',
+    title: '07CTF – Capture The Flag (CTF) Participation Certificate',
+    issuer: '07CTF',
+    status: 'Participation',
     badge_color: '#10b981',
-    skills: 'Security Principles, Incident Response, Access Controls, Network Security',
-    credential_id: 'ISC2-CC-2025-929',
-    issue_date: '2025-01',
-    expiry_date: '2028-01',
-    verification_link: 'https://www.isc2.org'
+    skills: 'Capture The Flag, Cybersecurity Challenge, Problem Solving',
+    credential_id: '',
+    issue_date: 'September 2026',
+    expiry_date: '',
+    verification_link: '',
   },
   {
     id: 2,
-    title: 'Google Cybersecurity Professional Certificate',
-    issuer: 'Google Career Certificates',
-    status: 'IN_PROGRESS',
+    title: 'Four-Day Intensive Learning & Professional Development Workshop',
+    issuer: 'Professional Development Workshop',
+    status: 'Completed',
     badge_color: '#06b6d4',
-    skills: 'SIEM Tools, Python for Security, Linux CLI, SQL, Threat Analysis',
-    credential_id: 'COURSERA-GOOG-CYBER',
-    issue_date: '2025-02',
-    expiry_date: 'Lifetime',
-    verification_link: 'https://coursera.org'
+    skills: 'Intensive Learning, Professional Development',
+    credential_id: '',
+    issue_date: '23–26 November 2026',
+    expiry_date: '',
+    verification_link: '',
   },
-  {
-    id: 3,
-    title: 'Cisco Introduction to Cybersecurity & CCST',
-    issuer: 'Cisco Networking Academy',
-    status: 'ACTIVE',
-    badge_color: '#3b82f6',
-    skills: 'Network Protocols, Cisco Packet Tracer, Basic Defense, Threat Landscape',
-    credential_id: 'CISCO-CYBER-INTRO',
-    issue_date: '2024-11',
-    expiry_date: 'Lifetime',
-    verification_link: 'https://www.netacad.com'
-  },
-  {
-    id: 4,
-    title: 'TryHackMe — SOC Level 1 Path (Top 1%)',
-    issuer: 'TryHackMe',
-    status: 'ACTIVE',
-    badge_color: '#8b5cf6',
-    skills: 'Cyber Defense, Phishing Analysis, WireShark, Splunk, Snort, Zeek',
-    credential_id: 'THM-SOC-L1-SPRATYUSH929',
-    issue_date: '2025-02',
-    expiry_date: 'Ongoing',
-    verification_link: 'https://tryhackme.com/p/spratyush929'
-  },
-  {
-    id: 5,
-    title: 'CompTIA Network+ (N10-008)',
-    issuer: 'CompTIA',
-    status: 'IN_PROGRESS',
-    badge_color: '#f59e0b',
-    skills: 'OSI Model, IP Addressing & Subnetting, Routing Protocols, Troubleshooting',
-    credential_id: 'CANDIDATE-PREP',
-    issue_date: 'Expected 2025',
-    expiry_date: 'TBD',
-    verification_link: '#'
-  },
-  {
-    id: 6,
-    title: 'Cisco Certified Network Associate (CCNA)',
-    issuer: 'Cisco',
-    status: 'IN_PROGRESS',
-    badge_color: '#ec4899',
-    skills: 'Enterprise Network Architecture, Switching, IP Services, Network Security',
-    credential_id: 'CANDIDATE-PREP',
-    issue_date: 'Expected 2025',
-    expiry_date: 'TBD',
-    verification_link: '#'
-  }
 ];
 
-export const initialAdvisories = [
-  {
-    id: 1,
-    cve_id: 'CVE-2025-24081',
-    title: 'DeepSeek-R1 API Remote Code Execution via Template Engine Injection',
-    severity: 'CRITICAL',
-    cvss_score: '9.8',
-    description: 'Improper sanitization of user-supplied template strings in early DeepSeek-R1 inference pipeline APIs allows authenticated attackers to execute arbitrary system commands on underlying orchestration pods.',
-    impact: 'Full host takeover, extraction of model weights, exfiltration of private training prompts, and persistent cluster pivot.',
-    remediation: 'Upgrade inference gateway to >= v1.4.2 or enforce strict AST-based prompt sandboxing with gVisor container runtime isolation.',
-    affected_stack: 'Python, Jinja2, PyTorch Inference Runtime <= v2.1.0',
-    tags: 'RCE, AI/ML, Cloud Infrastructure, High-Impact',
-    date: '2025-01-28'
-  },
-  {
-    id: 2,
-    cve_id: 'CVE-2024-51829',
-    title: 'Next.js Server Actions CSRF Token Invalidation & Session Hijack',
-    severity: 'HIGH',
-    cvss_score: '8.2',
-    description: 'Race condition in Next.js Server Action cryptographic nonce validation allows remote attackers to replay signed POST requests, bypassing origin validation and hijacking administrative sessions.',
-    impact: 'Unauthorized administrative state modification, credential reset, and cross-site privilege escalation.',
-    remediation: 'Update Next.js dependency to 14.2.15 or 15.0.2+. Implement strict SameSite=Strict cookie policy and dynamic nonce rotation.',
-    affected_stack: 'Next.js 14.0.0 — 14.2.14, Node.js',
-    tags: 'Web Security, Next.js, Auth Bypass, CSRF',
-    date: '2024-11-14'
-  },
-  {
-    id: 3,
-    cve_id: 'CVE-2024-38816',
-    title: 'Spring Framework Path Traversal via Static Resource WebFlux Servlets',
-    severity: 'MEDIUM',
-    cvss_score: '6.5',
-    description: 'Applications serving static resources through Spring WebFlux or Spring MVC router functions are vulnerable to path traversal if the application uses unencoded percent characters in resource URLs.',
-    impact: 'Read arbitrary application configuration files, including application.properties and encrypted DB passwords.',
-    remediation: 'Upgrade to Spring Framework 6.1.13+, 6.0.23+, or 5.3.39+.',
-    affected_stack: 'Spring Framework 6.1.0-6.1.12, 6.0.0-6.0.22',
-    tags: 'Java, Spring, Path Traversal, Information Disclosure',
-    date: '2024-09-18'
-  },
-  {
-    id: 4,
-    cve_id: 'CVE-2024-21626',
-    title: 'runc Container Escape via Leaked File Descriptor (cwd Leaking)',
-    severity: 'HIGH',
-    cvss_score: '8.6',
-    description: 'In runc 1.1.11 and earlier, an attacker can specify a working directory that opens a file descriptor to the host filesystem, allowing container processes to break out of isolation into the host rootfs.',
-    impact: 'Host root filesystem compromise, node level execution, container escape to host OS.',
-    remediation: 'Upgrade runc to 1.1.12+ or use unprivileged user namespaces with read-only root filesystems.',
-    affected_stack: 'runc <= 1.1.11, Docker Engine <= 25.0.1, containerd <= 1.7.12',
-    tags: 'Container Security, Docker, Linux Kernel, Escapes',
-    date: '2024-02-01'
-  }
-];
+export const skillCategories = {
+  soc: [
+    {
+      label: 'Defensive Security',
+      items: [
+        'Intrusion-detection prototyping',
+        'Security alert monitoring',
+        'Network traffic analysis concepts',
+        'Vulnerability assessment',
+        'Threat analysis',
+      ],
+    },
+    {
+      label: 'Networking',
+      items: [
+        'TCP/IP',
+        'DNS',
+        'Client-server architecture',
+        'Network monitoring',
+        'Network reconnaissance',
+      ],
+    },
+    {
+      label: 'Tools & Systems',
+      items: ['Wireshark', 'Nmap', 'Burp Suite', 'Linux (Kali Linux)', 'Windows'],
+    },
+    {
+      label: 'Programming & Development',
+      items: [
+        'Python',
+        'C',
+        'JavaScript',
+        'Git',
+        'GitHub',
+        'Tkinter',
+        'React.js',
+        'Node.js',
+        'Express.js',
+        'MySQL',
+      ],
+    },
+  ],
+  general: [
+    {
+      label: 'Programming Languages',
+      items: ['Python', 'C', 'JavaScript'],
+    },
+    {
+      label: 'Cybersecurity',
+      items: [
+        'Network Reconnaissance',
+        'TCP Port Scanning',
+        'DNS Enumeration',
+        'Vulnerability Assessment',
+        'Intrusion Detection',
+      ],
+    },
+    {
+      label: 'Security Tools',
+      items: ['Wireshark', 'Burp Suite', 'Nmap'],
+    },
+    {
+      label: 'Operating Systems',
+      items: ['Linux (Kali Linux)', 'Windows'],
+    },
+    {
+      label: 'Networking',
+      items: [
+        'TCP/IP Networking',
+        'DNS',
+        'Client-Server Architecture',
+        'Network Monitoring',
+      ],
+    },
+    {
+      label: 'Web Development',
+      items: [
+        'Git',
+        'GitHub',
+        'Tkinter',
+        'React.js',
+        'Node.js',
+        'Express.js',
+        'MySQL',
+        'Python',
+      ],
+    },
+  ],
+};
 
 export const initialResume = {
   profile: {
-    name: 'Pratyush Sharma',
-    role: 'BSc (Hons) Cyber Security Student — Aspiring SOC Analyst / Defensive Security & Network Security',
-    academic_badge: '2nd Year 4TH SEMESTER | 6+ CERTIFICATIONS | 3 LANGUAGES | SOC CAREER TARGET',
-    career_objective: 'Seeking an entry-level SOC Analyst / SOC Intern position to acquire hands-on experience in threat detection, monitoring, and incident response in a live security operations center environment.',
-    summary: 'Second year student of Ethical Hacking and Cyber Security with interest in defensive security and network monitoring. Experience with core networking concepts, packet analysis and basic SIEM/log analysis via coursework and independent lab work.',
-    location: 'Kathmandu, Nepal',
-    phone: 'Request a Number',
-    email: 'pratyush929@gmail.com',
-    focus_split: {
-      defensive_network: '55%',
-      soc_monitoring: '30%',
-      other_domains: '15%'
-    },
-    languages: [
-      { name: 'Nepali', status: 'Native' },
-      { name: 'English', status: 'Fluent' },
-      { name: 'Hindi', status: 'Conversational' }
-    ],
-    socials: {
-      linkedin: 'https://www.linkedin.com/in/pratyush-sharma-01673a326/',
-      github: 'https://github.com/Pratyush-929',
-      medium: 'https://medium.com/@pratyush929',
-      tryhackme: 'https://tryhackme.com/p/spratyush929',
-      hackthebox: 'https://profile.hackthebox.com/profile/01a0e878-32cc-7209-87be-88948543ef18?utm_medium=copy_url',
-      instagram: 'https://www.instagram.com/pratyush_929/',
-      facebook: 'https://www.facebook.com/pratyush929',
-      tiktok: 'https://www.tiktok.com/@_pratyush929'
-    }
+    name: profileInfo.name,
+    role: profileInfo.headlineRole,
+    summary_soc: profileInfo.summarySoc,
+    summary_general: profileInfo.summaryGeneral,
+    location: 'Kalanki, Kathmandu',
+    email: profileInfo.email,
+    github: profileInfo.githubHandle,
+    github_url: profileInfo.githubUrl,
+    linkedin: profileInfo.linkedinLabel,
+    linkedin_url: profileInfo.linkedinUrl,
+    footer_tag: 'Pratyush Sharma | SOC / Blue Team Internship',
   },
-  toolkit: [
-    'Wireshark',
-    'Cisco Packet Tracer · GNS3',
-    'VirtualBox / VMware',
-    'Security Onion (intro)',
-    'TryHackMe (Blue Team / SOC path)'
-  ],
-  key_modules: [
-    'Network Security',
-    'Fundamentals of Ethical Hacking',
-    'Digital Forensics',
-    'Cryptography',
-    'Web Application Security',
-    'System Administration'
-  ],
-  self_study_progress: [
-    { topic: 'Networking (TCP/IP, VLANs, Routing)', percent: 80 },
-    { topic: 'Firewalls & VPNs', percent: 75 },
-    { topic: 'Packet Analysis (Wireshark)', percent: 75 },
-    { topic: 'Windows & Linux Administration', percent: 60 },
-    { topic: 'SIEM / Log Analysis (introductory)', percent: 40 },
-    { topic: 'PowerShell / Bash Scripting (basic)', percent: 35 }
-  ],
-  education: [
-    {
-      degree: 'BSc (Hons) in Ethical Hacking and Cyber Security',
-      institution: 'Softwarica College of IT and E-Commerce (Coventry University, UK)',
-      location: 'Kathmandu, Nepal',
-      period: '2024 — 2027',
-      details: 'Currently in 4th semester, 2nd year. Relevant coursework: Network Security, Fundamentals of Ethical Hacking, Digital Forensics, Cryptography, Web Application Security, System Administration.'
-    },
-    {
-      degree: '+2 (Higher Secondary), Science Stream',
-      institution: 'Little Angels College',
-      location: 'Kathmandu, Nepal',
-      period: '2022 — 2024',
-      details: 'Completed Higher Secondary Education in Science.'
-    },
-    {
-      degree: 'Schooling (SEE)',
-      institution: 'Pinnacle Scholars Academy',
-      location: 'Kathmandu, Nepal',
-      period: '2010 — 2022',
-      details: 'Completed Secondary Education Examination.'
-    }
-  ],
-  journey_projects: [
-    {
-      title: 'Home Lab — Simulated Small Office Network with Monitoring',
-      period: '2025 — PRESENT',
-      desc: 'Built a small virtualized network using VMs and Packet Tracer, including a firewall and basic department segmentation. Captured traffic with Wireshark to distinguish normal from suspicious activity.'
-    },
-    {
-      title: 'Blue Team Skill-Building — TryHackMe (Self-Study)',
-      period: '2025 — PRESENT',
-      desc: 'Working through introductory Security Operations / Blue Team rooms covering log analysis, SIEM basics, and phishing/alert triage.'
-    },
-    {
-      title: 'Packet Analysis Practice',
-      period: '2024 — PRESENT',
-      desc: 'Studying network traffic in Wireshark to tell normal activity apart from suspicious activity.'
-    },
-    {
-      title: 'Certification Prep',
-      period: '2025 — PRESENT',
-      desc: 'Preparing for CompTIA Network+, then Security+ and CCNA, alongside degree coursework.'
-    }
-  ],
+  skills: skillCategories,
+  education: profileInfo.education,
   certifications: [
-    { name: 'ISC2 Certified in Cybersecurity (CC)', status: 'Active' },
-    { name: 'Google Cybersecurity Professional Certificate', status: 'In Progress' },
-    { name: 'Cisco Introduction to Cybersecurity / CCST', status: 'Active' },
-    { name: 'TryHackMe — SOC Level 1 learning path', status: 'In Progress' },
-    { name: 'CompTIA Network+', status: 'Target Certification' },
-    { name: 'Cisco Certified Network Associate (CCNA)', status: 'Target Certification' }
+    {
+      name: '07CTF – Capture The Flag (CTF) Participation Certificate',
+      date: 'September 2026',
+    },
+    {
+      name: 'Four-Day Intensive Learning & Professional Development Workshop',
+      date: '23–26 November 2026',
+    },
   ],
-  reference: {
-    name: 'Suman Shrestha',
-    role: 'SOC Analyst',
-    phone: '+977 9809098099'
-  },
-  soft_skills: [
-    'Attention to detail',
-    'Systematic problem solving',
-    'Clear written reporting',
-    'Calm under pressure',
-    'Quick to learn new tools'
-  ]
+  projects_soc: [
+    {
+      title: 'Secure Distributed Intrusion Detection System (S-DIDS)',
+      bullets: [
+        'Developed a distributed agent-and-manager prototype that sends simulated security alerts to a central monitoring dashboard.',
+        'Implemented encrypted alert transmission using Fernet and socket-based client-server communication.',
+        'Built a live alert view showing severity details and alert history, with a source-IP blacklist workflow and login-protected manager interface.',
+      ],
+      technologies: 'Python, Tkinter, sockets, Fernet, bcrypt, threading',
+    },
+    {
+      title: 'Ethical Reconnaissance & Network Mapping Tool',
+      bullets: [
+        'Created a Python GUI tool for authorized reconnaissance against a specified IP address or domain.',
+        'Implemented targeted TCP port checks, basic banner grabbing, DNS / subdomain enumeration, and web-directory discovery.',
+        'Added threaded scan execution, result storage, and automatic text scan-report generation.',
+      ],
+      technologies: 'Python, Tkinter, sockets, DNS resolver, Requests, threading',
+    },
+    {
+      title: 'Memory Corruption & Vulnerability Research Labs',
+      bullets: [
+        'Practised low-level C programming and studied stack- and heap-based memory corruption concepts in controlled lab exercises.',
+        'Maintained a separate CVE-2023-0179 proof-of-concept research folder for vulnerability-study purposes.',
+      ],
+      technologies: 'C, Linux, shell scripting',
+    },
+  ],
+  projects_general: [
+    {
+      title: 'Secure Distributed Intrusion Detection System (S-DIDS)',
+      bullets: [
+        'Developed a distributed agent-and-manager prototype that sends simulated security alerts to a central monitoring dashboard.',
+        'Implemented encrypted alert transmission using Fernet, socket-based client-server communication and a login-protected manager interface.',
+        'Built a live alert view with severity details, alert history and a source-IP blacklist workflow; added supporting authentication, data-structure and logic-test modules.',
+      ],
+      technologies: 'Python, Tkinter, sockets, cryptography (Fernet), bcrypt, threading',
+    },
+    {
+      title: 'Ethical Reconnaissance & Network Mapping Tool',
+      bullets: [
+        'Created a Python GUI tool for authorized reconnaissance against a specified IP address or domain.',
+        'Implemented targeted TCP port checks with basic banner grabbing, DNS/subdomain enumeration and web-directory discovery.',
+        'Added threaded scan execution, linked-list result storage and automatic generation of a text scan report.',
+      ],
+      technologies: 'Python, Tkinter, socket, DNS resolver, Requests, threading',
+    },
+    {
+      title: 'Trailblaze – Mountain Biking & Tourism Platform',
+      bullets: [
+        'Developed a full-stack web platform concept connecting mountain-biking riders with trails, rentals, guides and tourism experiences in Nepal.',
+        'Organized the application into separate frontend and backend components, with ongoing development of booking and user-facing features.',
+      ],
+      technologies: 'JavaScript, React, Node.js, Express.js, MySQL',
+    },
+    {
+      title: 'Memory Corruption & Vulnerability Research Labs | Buffer-overflow • Heap-Overflow • Stack-Overflow',
+      bullets: [
+        'Practised low-level C programming and studied stack- and heap-based memory corruption concepts through small lab repositories.',
+        'Maintained a separate CVE-2023-0179 proof-of-concept research folder for vulnerability-study purposes.',
+      ],
+      technologies: 'C, Linux, shell scripting',
+    },
+    {
+      title: 'Bike Website & Web Application Components',
+      bullets: [
+        'Worked on JavaScript/TypeScript web application components, including a React/Vite frontend and a separate Node.js backend repository.',
+        'Backend structure includes routing, middleware, models, controllers and database-related components.',
+      ],
+      technologies: 'JavaScript, TypeScript, React, Vite, Node.js, Express.js',
+    },
+  ],
 };
 
 export function evaluateTerminalCommand(rawCmd) {
@@ -319,86 +353,66 @@ export function evaluateTerminalCommand(rawCmd) {
   if (!cmd) return '';
   if (cmd === 'help') {
     return `Available Commands:
-  • help            - Display this manual
-  • whoami          - Show current logged-in identity & clearances
-  • nmap me         - Run active network scan against this portfolio node
-  • sysinfo         - Print target host architecture, kernel & defenses
-  • cve             - List reported vulnerability disclosures
-  • ctf             - Launch active CTF puzzle challenge
-  • submit <flag>   - Submit a capture-the-flag secret
-  • resume          - Jump to official interactive CV section
-  • clear           - Clear console screen buffer`;
+  • help            - Display this command list
+  • whoami          - Show profile summary for Pratyush Sharma
+  • skills          - List technical skills from CVs
+  • projects        - List selected cybersecurity & development projects
+  • certs           - Display certifications
+  • education       - Display education timeline
+  • resume          - Jump to interactive dual-CV section
+  • contact         - Display contact information
+  • clear           - Clear terminal screen`;
   }
 
-  if (cmd === 'whoami') {
-    return `Identity: guest_auditor@pratyush-sec
-Permissions: READ_ONLY (Public Portfolio Mode)
-Location: Kathmandu, Nepal [GeoIP: 27.7172° N, 85.3240° E]
-Target: Pratyush Sharma // Ethical Hacking & Defensive Security`;
+  if (cmd === 'whoami' || cmd === 'sysinfo') {
+    return `Name:      Pratyush Sharma
+Role:      Cybersecurity Student | SOC / Blue Team Intern
+Degree:    BSc (Hons) Ethical Hacking and Cybersecurity (2024–2027)
+College:   Softwarica College of IT and E-commerce, Dillibazar, Kathmandu
+Location:  Kalanki, Kathmandu, Nepal
+Email:     spratyush929@gmail.com
+GitHub:    github.com/Pratyush-929`;
   }
 
-  if (cmd === 'nmap me' || cmd === 'nmap') {
-    return `Starting Nmap 7.94 ( https://nmap.org ) at 2026-09-28 22:00 NPT
-Nmap scan report for portfolio.pratyush.security (127.0.0.1)
-Host is up (0.00012s latency).
-rDNS record for 127.0.0.1: localhost
-
-PORT     STATE SERVICE        VERSION
-22/tcp   open  ssh            OpenSSH 9.6p1 Debian (WAF Protected)
-80/tcp   open  http           nginx 1.24.0 (Reverse Proxy / TLS 1.3)
-443/tcp  open  ssl/https      Cloudflare Edge CDN
-5001/tcp open  custom-api     Node.js Express Secure REST API
-8080/tcp closed http-proxy    TCP RST received
-
-Device type: General purpose (Defensive hardening enabled)
-OS details: Linux 6.6.15-hardened-soc-edition
-Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
-
-Nmap done: 1 IP address (1 host up) scanned in 0.42 seconds.`;
+  if (cmd === 'skills') {
+    return `TECHNICAL SKILLS:
+  Defensive Security: Intrusion-detection prototyping, alert monitoring, traffic analysis, vulnerability assessment, threat analysis
+  Networking:         TCP/IP, DNS, client-server architecture, network monitoring, network reconnaissance
+  Tools & Systems:    Wireshark, Nmap, Burp Suite, Linux (Kali Linux), Windows
+  Programming & Dev:  Python, C, JavaScript, Git, GitHub, Tkinter, React.js, Node.js, Express.js, MySQL`;
   }
 
-  if (cmd === 'sysinfo') {
-    return `SYSTEM INFORMATION
---------------------------------------------------
-Host Name:             PRATYUSH-SOC-NODE-01
-OS Name:               Ubuntu 24.04 LTS (Security Hardened)
-Kernel Version:        6.8.0-45-generic #45-Ubuntu SMP PREEMPT_DYNAMIC
-Architecture:          x86_64
-System Uptime:         142 days, 18 hours, 32 minutes
-Security Defenses:     AppArmor (Enforcing), Fail2ban (Active), UFW (Strict)
-Firewall Profile:      Drop all incoming except ports 80, 443
-Defensive Tools:       Wireshark, Security Onion, GNS3, Cisco Packet Tracer`;
+  if (cmd === 'projects') {
+    return `PROJECTS:
+  1. Secure Distributed Intrusion Detection System (S-DIDS)
+  2. Ethical Reconnaissance & Network Mapping Tool
+  3. Memory Corruption & Vulnerability Research Labs (CVE-2023-0179 study)
+  4. Trailblaze – Mountain Biking & Tourism Platform
+  5. Bike Website & Web Application Components`;
   }
 
-  if (cmd === 'cve') {
-    return `RECENT CVE VULNERABILITY DISCLOSURES
-[CRITICAL] CVE-2025-24081 | CVSS: 9.8 | DeepSeek-R1 API Template Injection
-[HIGH]     CVE-2024-51829 | CVSS: 8.2 | Next.js Server Actions CSRF Invalidation
-[MEDIUM]   CVE-2024-38816 | CVSS: 6.5 | Spring Framework WebFlux Path Traversal
-[HIGH]     CVE-2024-21626 | CVSS: 8.6 | runc Container Escape via Leaked FD
--> Navigate to #advisories for complete vulnerability writeups & PoCs.`;
+  if (cmd === 'certs') {
+    return `CERTIFICATIONS:
+  1. 07CTF – Capture The Flag (CTF) Participation Certificate | September 2026
+  2. Four-Day Intensive Learning & Professional Development Workshop | 23–26 November 2026`;
   }
 
-  if (cmd === 'ctf') {
-    return `[+] CTF CHALLENGE: RECON-01
---------------------------------------------------
-Level: Beginner (SOC Triage)
-Hint: In base64 encoding, security analysts frequently uncover obfuscated payloads.
-Can you decode the secret embedded within:
-    "RkxBR3tQUkFUWVVTSF9TT0NfQkxVRV9URUFNX0RFVEVDVElPTn0="
-
-Run: submit FLAG{...} to claim verification!`;
+  if (cmd === 'education') {
+    return `EDUCATION:
+  1. BSc (Hons) Ethical Hacking and Cybersecurity (2024–2027)
+     Softwarica College of IT and E-commerce, Dillibazar, Kathmandu
+  2. +2 Higher Secondary, Science Field (2022–2024)
+     Little Angels College, Hattiban, Kathmandu
+  3. Schooling (SEE) (2010–2022)
+     Pinnacle Scholars Academy, Kalanki, Kathmandu`;
   }
 
-  if (cmd.startsWith('submit')) {
-    const flag = rawCmd.split(' ')[1] || '';
-    if (flag.trim() === 'FLAG{PRATYUSH_SOC_BLUE_TEAM_DETECTION}') {
-      return `🎉 CONGRATULATIONS! FLAG VERIFIED!
-You have successfully decoded the SOC reconnaissance challenge!
-Score: +500 PTS awarded to guest session.`;
-    } else {
-      return `❌ INVALID FLAG. Check your base64 decoder and ensure exact casing.`;
-    }
+  if (cmd === 'contact') {
+    return `CONTACT:
+  Email:    spratyush929@gmail.com
+  Location: Kalanki, Kathmandu
+  GitHub:   https://github.com/Pratyush-929
+  LinkedIn: https://www.linkedin.com/in/pratyush-sharma-01673a326/`;
   }
 
   if (cmd === 'resume') {
@@ -408,9 +422,5 @@ Score: +500 PTS awarded to guest session.`;
     return `Redirecting view to #resume...`;
   }
 
-  if (cmd === 'cat flag.txt' || cmd === 'flag') {
-    return `Permission denied: flag.txt is restricted to chmod 000. Try solving the 'ctf' command first!`;
-  }
-
-  return `Command not recognized: "${rawCmd}". Type "help" to list available security commands.`;
+  return `Command not recognized: "${rawCmd}". Type "help" for available commands.`;
 }

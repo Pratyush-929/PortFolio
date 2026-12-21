@@ -36,15 +36,20 @@ export function initDb() {
       title TEXT NOT NULL,
       category TEXT NOT NULL,
       description TEXT NOT NULL,
+      highlights TEXT DEFAULT '[]',
       tech_stack TEXT NOT NULL,
       period TEXT NOT NULL,
-      stars INTEGER DEFAULT 0,
-      forks INTEGER DEFAULT 0,
       github_url TEXT DEFAULT '#',
       demo_url TEXT,
       featured INTEGER DEFAULT 1
     )
   `);
+
+  // Ensure highlights column exists on pre-existing databases
+  const projectCols = db.prepare('PRAGMA table_info(projects)').all().map((c) => c.name);
+  if (!projectCols.includes('highlights')) {
+    db.exec(`ALTER TABLE projects ADD COLUMN highlights TEXT DEFAULT '[]'`);
+  }
 
   db.exec(`
     CREATE TABLE IF NOT EXISTS certifications (
@@ -54,28 +59,15 @@ export function initDb() {
       status TEXT NOT NULL,
       badge_color TEXT NOT NULL,
       skills TEXT NOT NULL,
-      credential_id TEXT DEFAULT 'N/A',
+      credential_id TEXT DEFAULT '',
       issue_date TEXT DEFAULT '',
       expiry_date TEXT DEFAULT '',
-      verification_link TEXT DEFAULT '#'
+      verification_link TEXT DEFAULT ''
     )
   `);
 
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS advisories (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      cve_id TEXT NOT NULL,
-      title TEXT NOT NULL,
-      severity TEXT NOT NULL,
-      cvss_score TEXT NOT NULL,
-      description TEXT NOT NULL,
-      impact TEXT NOT NULL,
-      remediation TEXT NOT NULL,
-      affected_stack TEXT NOT NULL,
-      tags TEXT NOT NULL,
-      date TEXT NOT NULL
-    )
-  `);
+  // Remove old fabricated advisories table if present
+  db.exec(`DROP TABLE IF EXISTS advisories`);
 
   seedData();
 }
@@ -83,167 +75,120 @@ export function initDb() {
 function seedData() {
   db.prepare('DELETE FROM projects').run();
   db.prepare('DELETE FROM certifications').run();
-  db.prepare('DELETE FROM advisories').run();
 
-  // ── Projects ──────────────────────────────────────────────────
+  // ── Projects (from both CVs) ──────────────────────────────────
   const insertProj = db.prepare(`
-    INSERT INTO projects (title, category, description, tech_stack, period, stars, forks, github_url, demo_url, featured)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO projects (title, category, description, highlights, tech_stack, period, github_url, demo_url, featured)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   insertProj.run(
-    'Home Lab — Simulated Small Office Network',
+    'Secure Distributed Intrusion Detection System (S-DIDS)',
     'Defensive Security',
-    'Built a virtualized network using VMs and Cisco Packet Tracer, including a firewall and department segmentation. Captured traffic with Wireshark to distinguish normal from suspicious activity.',
-    'VMs, Cisco Packet Tracer, Wireshark, Firewall, GNS3',
-    '2025 — Present', 12, 3, 'https://github.com/Pratyush-929', null, 1
+    'Developed a distributed agent-and-manager prototype that sends simulated security alerts to a central monitoring dashboard with encrypted alert transmission using Fernet, socket-based client-server communication, and a login-protected manager interface.',
+    JSON.stringify([
+      'Developed a distributed agent-and-manager prototype that sends simulated security alerts to a central monitoring dashboard.',
+      'Implemented encrypted alert transmission using Fernet and socket-based client-server communication.',
+      'Built a live alert view showing severity details and alert history, with a source-IP blacklist workflow and login-protected manager interface.',
+      'Added supporting authentication, data-structure and logic-test modules.',
+    ]),
+    'Python, Tkinter, sockets, cryptography (Fernet), bcrypt, threading',
+    'SOC & Security Project',
+    'https://github.com/Pratyush-929',
+    null,
+    1
   );
 
   insertProj.run(
-    'Blue Team Skill-Building — TryHackMe SOC Path',
-    'SOC & SIEM Labs',
-    'Working through SOC Level 1 rooms on TryHackMe covering log analysis, SIEM basics, Security Onion, and phishing/alert triage. Currently Top 1% global ranking.',
-    'TryHackMe, SIEM, Security Onion, Log Analysis',
-    '2025 — Present', 8, 2, 'https://tryhackme.com/p/spratyush929', 'https://tryhackme.com/p/spratyush929', 1
+    'Ethical Reconnaissance & Network Mapping Tool',
+    'Network Reconnaissance',
+    'Created a Python GUI tool for authorized reconnaissance against a specified IP address or domain, featuring targeted TCP port checks, banner grabbing, DNS/subdomain enumeration, and web-directory discovery.',
+    JSON.stringify([
+      'Created a Python GUI tool for authorized reconnaissance against a specified IP address or domain.',
+      'Implemented targeted TCP port checks with basic banner grabbing, DNS / subdomain enumeration, and web-directory discovery.',
+      'Added threaded scan execution, linked-list result storage, and automatic generation of a text scan report.',
+    ]),
+    'Python, Tkinter, sockets, DNS resolver, Requests, threading',
+    'Security Tooling Project',
+    'https://github.com/Pratyush-929',
+    null,
+    1
   );
 
   insertProj.run(
-    'Packet Analysis & Network Traffic Practice',
-    'Network Security',
-    'Studying network traffic in Wireshark to differentiate normal activity from suspicious patterns and isolating protocol anomalies.',
-    'Wireshark, TCP/IP, Packet Analysis, Networking',
-    '2024 — Present', 5, 1, 'https://github.com/Pratyush-929', null, 1
+    'Memory Corruption & Vulnerability Research Labs',
+    'Vulnerability Research',
+    'Practised low-level C programming and studied stack- and heap-based memory corruption concepts through controlled lab exercises, alongside a separate CVE-2023-0179 proof-of-concept research folder for vulnerability-study purposes.',
+    JSON.stringify([
+      'Buffer-overflow, Heap-Overflow, and Stack-Overflow study exercises in controlled lab repositories.',
+      'Practised low-level C programming and studied stack- and heap-based memory corruption concepts.',
+      'Maintained a separate CVE-2023-0179 proof-of-concept research folder for vulnerability-study purposes.',
+    ]),
+    'C, Linux, shell scripting',
+    'Research Labs',
+    'https://github.com/Pratyush-929',
+    null,
+    1
   );
 
   insertProj.run(
-    'Certification Prep (CompTIA Network+ & CCNA)',
-    'Certification Prep',
-    'Preparing for CompTIA Network+, Security+ and CCNA alongside degree coursework at Softwarica College.',
-    'CompTIA Network+, CCNA, Subnetting, Routing, VLANs',
-    '2025 — Present', 3, 0, 'https://github.com/Pratyush-929', null, 1
+    'Trailblaze – Mountain Biking & Tourism Platform',
+    'Full-Stack Web Dev',
+    'Developed a full-stack web platform concept connecting mountain-biking riders with trails, rentals, guides and tourism experiences in Nepal.',
+    JSON.stringify([
+      'Developed a full-stack web platform concept connecting mountain-biking riders with trails, rentals, guides and tourism experiences in Nepal.',
+      'Organized the application into separate frontend and backend components, with ongoing development of booking and user-facing features.',
+    ]),
+    'JavaScript, React, Node.js, Express.js, MySQL',
+    'Web Development Project',
+    'https://github.com/Pratyush-929',
+    null,
+    1
   );
 
-  // ── Certifications ─────────────────────────────────────────────
+  insertProj.run(
+    'Bike Website & Web Application Components',
+    'Web Development',
+    'Worked on JavaScript/TypeScript web application components, including a React/Vite frontend and a separate Node.js backend repository.',
+    JSON.stringify([
+      'Worked on JavaScript/TypeScript web application components, including a React/Vite frontend and a separate Node.js backend repository.',
+      'Backend structure includes routing, middleware, models, controllers and database-related components.',
+    ]),
+    'JavaScript, TypeScript, React, Vite, Node.js, Express.js',
+    'Web Components Project',
+    'https://github.com/Pratyush-929',
+    null,
+    0
+  );
+
+  // ── Certifications (from both CVs) ─────────────────────────────
   const insertCert = db.prepare(`
     INSERT INTO certifications (title, issuer, status, badge_color, skills, credential_id, issue_date, expiry_date, verification_link)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   insertCert.run(
-    'ISC2 Certified in Cybersecurity (CC)',
-    'ISC2',
-    'Active',
-    '#2563EB',
-    'Security Principles, Business Continuity, Access Controls, Network Security',
-    'CC-2026-PRATYUSH',
-    'Jan 2026',
-    'Jan 2029',
-    'https://www.isc2.org/'
+    '07CTF – Capture The Flag (CTF) Participation Certificate',
+    '07CTF',
+    'Participation',
+    '#10b981',
+    'Capture The Flag, Cybersecurity Challenge, Problem Solving',
+    '',
+    'September 2026',
+    '',
+    ''
   );
 
   insertCert.run(
-    'Google Cybersecurity Professional Certificate',
-    'Google / Coursera',
-    'In Progress',
-    '#4285F4',
-    'SIEM Tools, Python, Linux Hardening, SQL, Incident Response',
-    'GOOGLE-CYBER-2026',
-    '2026',
+    'Four-Day Intensive Learning & Professional Development Workshop',
+    'Professional Development Workshop',
+    'Completed',
+    '#06b6d4',
+    'Intensive Learning, Professional Development',
     '',
-    'https://www.coursera.org/professional-certificates/google-cybersecurity'
-  );
-
-  insertCert.run(
-    'Cisco Introduction to Cybersecurity / CCST',
-    'Cisco Networking Academy',
-    'Active',
-    '#00BCEB',
-    'Network Reconnaissance, Port Scanning, Firewalls, Threat Landscape',
-    'CISCO-INTRO-CYBER-2025',
-    '2025',
+    '23–26 November 2026',
     '',
-    'https://www.netacad.com/'
-  );
-
-  insertCert.run(
-    'TryHackMe — SOC Level 1 Learning Path',
-    'TryHackMe',
-    'In Progress',
-    '#E11D48',
-    'SIEM Basics, Log Triage, Phishing Analysis, Incident Response',
-    'THM-SOC1-PRATYUSH',
-    '2025',
-    '',
-    'https://tryhackme.com/p/spratyush929'
-  );
-
-  insertCert.run(
-    'CompTIA Network+',
-    'CompTIA',
-    'Target',
-    '#FF0000',
-    'TCP/IP, Subnetting, VLANs, Routing, Network Hardening',
-    'TARGET-2026',
-    'Planned 2026',
-    '',
-    'https://www.comptia.org/certifications/network'
-  );
-
-  insertCert.run(
-    'Cisco CCNA',
-    'Cisco',
-    'Target',
-    '#10B981',
-    'IP Connectivity, IP Services, Security Fundamentals, Network Automation',
-    'TARGET-2027',
-    'Planned 2027',
-    '',
-    'https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/associate/ccna.html'
-  );
-
-  // ── Advisories (demo data for portfolio) ──────────────────────
-  const insertAdv = db.prepare(`
-    INSERT INTO advisories (cve_id, title, severity, cvss_score, description, impact, remediation, affected_stack, tags, date)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-
-  insertAdv.run(
-    'CVE-2025-DEMO-01',
-    'SQL Injection via Unsanitized Login Parameters',
-    'HIGH',
-    '8.2',
-    'A SQL injection vulnerability was discovered in the login form parameter. Malicious input was not sanitized before being passed to the database query, allowing attackers to bypass authentication.',
-    'Attackers can bypass authentication, extract sensitive data from the database, or in some configurations execute arbitrary OS commands.',
-    'Use parameterized queries (prepared statements). Implement input validation and web application firewall rules. Apply principle of least privilege to database users.',
-    'PHP 7.x, MySQL 5.7, Apache 2.4',
-    'sqli, authentication-bypass, owasp-top-10',
-    '2025-06-01'
-  );
-
-  insertAdv.run(
-    'CVE-2025-DEMO-02',
-    'Stored XSS in Comment Field — No Output Encoding',
-    'MEDIUM',
-    '6.1',
-    'A stored cross-site scripting vulnerability was identified in the user comment submission field. User-supplied input was stored and rendered without HTML encoding.',
-    'Attackers can inject malicious JavaScript that executes in the context of other users, enabling session hijacking, credential theft, or malware delivery.',
-    'Encode all user-supplied output before rendering. Implement Content Security Policy (CSP) headers. Use a sanitization library for HTML input.',
-    'Node.js, Express 4.x, React 18',
-    'xss, stored-xss, owasp-top-10, output-encoding',
-    '2025-08-15'
-  );
-
-  insertAdv.run(
-    'CVE-2025-DEMO-03',
-    'IDOR Allowing Unauthorized Access to User Records',
-    'HIGH',
-    '7.5',
-    'An Insecure Direct Object Reference vulnerability was found in the user profile endpoint. The application trusted user-supplied ID parameters without proper authorization checks.',
-    'Any authenticated user can view or modify another user\'s private data by manipulating the ID parameter in the API request.',
-    'Implement server-side authorization checks for all resource access. Use indirect references (e.g., session-scoped tokens) rather than exposing internal IDs.',
-    'REST API, JWT Auth, PostgreSQL',
-    'idor, broken-access-control, owasp-top-10, api-security',
-    '2025-09-20'
+    ''
   );
 }
 
